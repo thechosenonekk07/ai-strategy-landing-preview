@@ -1963,10 +1963,7 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 }
 #trial textarea::placeholder { color: var(--ink-500); }
 #trial textarea:focus { outline: none; }
-.dt-tools, .dt-hints { display: flex; flex-wrap: wrap; align-items: center; }
-.dt-tools { justify-content: space-between; gap: var(--space-4); padding-top: var(--space-4); }
-.dt-hints { gap: var(--space-3); font-size: var(--fs-xs); color: var(--ink-500); }
-#dt-count { padding-right: var(--space-3); border-right: 1px solid var(--line-300); font: var(--fs-xs)/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.dt-tools { display: flex; justify-content: flex-end; padding-top: var(--space-4); }
 #trial .dt-submit { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: 10px 20px; border: 0; border-radius: var(--r-sm); color: var(--surface-0); font-size: var(--fs-body); font-weight: var(--fw-semibold); }
 .dt-submit:disabled { cursor: wait; }
 .dt-spinner { width: 16px; height: 16px; border: 2px solid var(--glass-light); border-top-color: var(--surface-0); border-radius: 50%; animation: dt-turn var(--dur-4) linear 3; }
@@ -1999,9 +1996,6 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 .dt-footer a span { display: inline-block; transition: transform var(--dur-2) var(--ease-spring); }
 .dt-footer a:hover span { transform: translateY(-2px); }
 @media (max-width: 520px) {
-  .dt-tools { gap: var(--space-2); }
-  .dt-hints { display: grid; gap: var(--space-1); }
-  #dt-count { border: 0; }
   .dt-suggestions button { border-radius: var(--r-md); }
   #trial .dt-submit { padding-inline: var(--space-3); }
 }
@@ -2483,12 +2477,11 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
     </header>
     <div class="dt-workspace" data-reveal style="--i:1">
       <form class="trial-form" id="trial-form">
-        <label class="sr-only" for="trial-question">输入科创战略问题</label>
+        <label class="sr-only" for="trial-question">输入科创战略问题，最多 160 字</label>
         <div class="trial-input-shell">
-          <textarea id="trial-question" name="question" rows="2" maxlength="160" required aria-describedby="dt-count dt-shortcut" placeholder="例如：具身智能产业，该优先招引哪类企业？"></textarea>
+          <textarea id="trial-question" name="question" rows="2" maxlength="160" required placeholder="例如：具身智能产业，该优先招引哪类企业？"></textarea>
           <div class="dt-tools">
-            <span class="dt-hints"><span id="dt-count">0/160</span><span id="dt-shortcut">⌘/Ctrl + Enter 提交</span></span>
-            <button class="primary-action dt-submit" type="submit"><span class="dt-spinner" aria-hidden="true" hidden></span><span id="dt-submit-label">开始研判</span></button>
+            <button class="primary-action dt-submit" type="submit" aria-keyshortcuts="Meta+Enter Control+Enter"><span class="dt-spinner" aria-hidden="true" hidden></span><span id="dt-submit-label">开始研判</span></button>
           </div>
         </div>
       </form>
@@ -4565,7 +4558,6 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   const submit = form.querySelector('[type="submit"]');
   const label = form.querySelector('#dt-submit-label');
   const spinner = form.querySelector('.dt-spinner');
-  const count = form.querySelector('#dt-count');
   const suggestions = trial.querySelector('.dt-suggestions');
   const buttons = [...suggestions.children];
   const result = trial.querySelector('#trial-result');
@@ -4620,7 +4612,6 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
     return max && winners.length === 1 ? winners[0][0] : role;
   }
   function updateField() {
-    count.textContent = field.value.length + '/' + field.maxLength;
     field.setCustomValidity('');
     field.style.height = 'auto';
     field.style.height = Math.min(160, field.scrollHeight) + 'px';
