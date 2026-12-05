@@ -94,8 +94,8 @@
   /* faint ruled text lines on loose sheets and the turning page */
   --hs-lines: repeating-linear-gradient(180deg, transparent 0 20px, rgba(80, 120, 210, .1) 20px 26px, transparent 26px 34px);
   /* chapter tints (the light changes along the journey: blue → amber → teal → violet → blue) */
-  --tint-compare: rgba(91, 143, 255, .06); --tint-evidence: rgba(242, 181, 68, .07); --tint-scenes: rgba(34, 195, 210, .06);
-  --tint-caps: rgba(124, 92, 255, .06); --tint-trial: rgba(91, 143, 255, .07);
+  --tint-compare: rgba(91, 143, 255, .06); --tint-evidence: rgba(242, 181, 68, .07); --tint-scenes: rgba(98, 116, 255, .06);
+  --tint-caps: rgba(124, 92, 255, .06); --tint-trial: rgba(91, 143, 255, .07); --tint-solutions: rgba(98, 116, 255, .05);
 
   --pc-bg: linear-gradient(180deg, #ffffff 0%, #fcfdff 55%, #f3f7fe 100%);
   --pc-edge: rgba(70, 100, 180, .11);
@@ -124,7 +124,8 @@
   --aur-cyan: #22c3ee;
   --aur-sky: #96cdff;       
   --aur-lavender: #b8a8ff;
-  --aur-mint: #8ce8d6;
+  --aur-mint: #8ce8d6;      /* hero only */
+  --aur-peri: #a9b9ff;      /* between sky and lavender: the third chapter glow */
   --aur-peach: #ffcdb2;
   --grad-brand: linear-gradient(135deg, #3b7bff 0%, #5a62ff 55%, #7c5cff 100%);
   --grad-text: linear-gradient(90deg, var(--blue-600), var(--hs-violet));   /* gradient for small text: legible at both ends */
@@ -139,7 +140,8 @@
   
   --max-width: 1280px;
   --page-gutter: clamp(20px, 5vw, 80px);
-  --header: 64px;
+  --header: 56px;
+  --portal-bar: linear-gradient(90deg, #e3ecff, #e8f0fd 55%, #e6effd);   /* platform header, as in the workbench */
 
   color: var(--ink-900);
   background: var(--surface-0);
@@ -186,8 +188,6 @@
   --shadow-hero-chip: 0 4px 16px color-mix(in srgb, var(--glass-shade) 6%, transparent), inset 0 1px 0 #fff;
   --shadow-btn-glow: 0 10px 26px color-mix(in srgb, var(--button-halo) 28%, transparent), inset 0 1px 0 color-mix(in srgb, var(--surface-0) 35%, transparent);
   --shadow-btn-glow-hover: 0 16px 36px color-mix(in srgb, var(--button-halo) 38%, transparent), inset 0 1px 0 color-mix(in srgb, var(--surface-0) 35%, transparent);
-  --shadow-btn-glass: 0 6px 20px color-mix(in srgb, var(--glass-shade) 7%, transparent), inset 0 1px 0 #fff;
-  --shadow-btn-glass-hover: 0 10px 26px color-mix(in srgb, var(--glass-shade) 10%, transparent), inset 0 1px 0 #fff;
   --shadow-hero-stats: 0 8px 28px color-mix(in srgb, var(--glass-shade) 7%, transparent), inset 0 1px 0 #fff;
   --shadow-hud-label: 0 4px 14px color-mix(in srgb, var(--glass-shade) 8%, transparent);
   --shadow-hud-label-i: 0 0 0 3px color-mix(in srgb, var(--aur-violet) 14%, transparent);
@@ -203,7 +203,6 @@
   --shadow-evidence-ev-stop-nth-child-is-lit-ev-layer: 0 10px 26px color-mix(in srgb, var(--aur-violet) 14%, transparent);
   --shadow-evidence-ev-stop-last-child-is-lit-before: 0 0 0 3px color-mix(in srgb, var(--amber-400) 30%, transparent);
   --shadow-evidence-ev-stop-last-child-is-lit-ev-layer: 0 10px 26px color-mix(in srgb, var(--marker-gold) 16%, transparent);
-  --shadow-evidence-ev-ticker-li: 0 4px 12px color-mix(in srgb, var(--glass-shade) 6%, transparent);
 }
 
 
@@ -286,40 +285,80 @@ button, a { -webkit-tap-highlight-color: transparent; }
   border-radius: var(--r-xs);
 }
 .wrap { width: min(calc(100% - var(--page-gutter) * 2), var(--max-width)); margin-inline: auto; }
-.story-lead { margin: 0 0 8px; color: var(--ink-500); font-size: clamp(14px, 1.05vw, 15px); letter-spacing: .02em; }
-.story-lead em { font-style: normal; color: var(--blue-700); font-weight: var(--fw-semibold);
+/* one keyword per chapter title carries the brand gradient, the same gradient the lead lines used */
+.section-heading h2 em { font-style: normal; color: var(--blue-700);
   background: var(--grad-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-@media (forced-colors: active) { .story-lead em { background: none; -webkit-text-fill-color: currentColor; } }
-@media (prefers-reduced-motion: no-preference) {
-  .section-heading .story-lead { transition: opacity 400ms, translate 400ms var(--ease-out); }
-  .section-heading:not(.is-in) .story-lead { opacity: 0; translate: 0 6px; }
-}
+@media (forced-colors: active) { .section-heading h2 em { background: none; -webkit-text-fill-color: currentColor; } }
 
 .section-heading { margin: 0 auto clamp(24px, 2.6vw, 36px); text-align: center; }
 .section-heading h2 { margin-inline: auto; font-size: clamp(28px, 2.9vw, 40px); font-weight: var(--fw-semibold); letter-spacing: var(--ls-heading); line-height: var(--lh-heading); text-wrap: balance; }
+.section-sub { max-width: 36em; margin: 10px auto 0; color: var(--ink-500); font-size: clamp(15px, 1.15vw, 17px); line-height: 1.6; text-wrap: balance; }
 
 
+/* ---------- Platform header: the same shell as the 战略咨询 workbench ---------- */
 .topbar {
-  position: sticky;
-  inset-block-start: 0;
-  min-height: var(--header);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  padding-inline: max(var(--page-gutter), calc((100vw - var(--max-width)) / 2));
-  gap: clamp(12px, 2vw, 40px);
-  border-bottom: 1px solid color-mix(in srgb, var(--line-300) 60%, transparent);
-  background: color-mix(in srgb, var(--surface-50) 92.9%, transparent);
-  backdrop-filter: blur(16px) saturate(130%);
-  z-index: 10;
+  position: sticky; inset-block-start: 0; z-index: 20;
+  display: flex; align-items: stretch; gap: clamp(16px, 2.2vw, 40px);
+  height: var(--header); padding-inline: 16px 18px;
+  background: var(--portal-bar);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--blue-200) 50%, transparent);
 }
-.top-brand { display: inline-flex; align-items: center; gap: 8px; justify-self: start; white-space: nowrap; color: var(--ink-700); font-size: 14px; font-weight: var(--fw-semibold); }
-.top-brand img { object-fit: contain; }
-.top-caption { justify-self: end; color: var(--ink-500); white-space: nowrap; font-size: 12px; }
-.top-nav { display: flex; gap: clamp(10px, 1.55vw, 24px); align-items: stretch; min-height: calc(var(--header) - 1px); }
-.top-nav a { display: flex; align-items: center; position: relative; white-space: nowrap; color: var(--body); font-size: 13px; font-weight: var(--fw-semibold); }
-.top-nav a:is(:hover, [aria-current]) { color: var(--blue-dark); }
-.top-nav a[aria-current]::after { position: absolute; content: ""; height: 2px; left: 0; right: 0; bottom: 0; background: var(--blue); border-radius: var(--r-xs) var(--r-xs) 0 0; }
+.top-brand { flex: none; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; color: var(--ink-900); font-size: 16px; font-weight: var(--fw-semibold); }
+.top-brand img { width: 30px; height: 30px; object-fit: contain; }
+.portal-nav { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: stretch; }
+.portal-menu { display: flex; align-items: stretch; min-width: 0; padding-right: 44px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.portal-menu::-webkit-scrollbar { display: none; }
+.portal-menu > a { flex: none; display: flex; align-items: center; padding: 0 clamp(14px, 1.3vw, 20px); color: var(--ink-900); font-size: 15px; white-space: nowrap; }
+.portal-menu > a:not([href]) { cursor: default; }
+.portal-menu > a[href]:hover { color: var(--blue-600); }
+/* the current module is a tab that opens onto the page below */
+.portal-menu > a[aria-current="page"] { color: var(--blue-600); font-weight: var(--fw-medium);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--blue-50) 70%, var(--surface-0)), var(--surface-0)) 0 4px / 100% calc(100% - 4px) no-repeat; }
+.portal-nav.fade-end .portal-menu { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 96px), transparent calc(100% - 30px)); mask-image: linear-gradient(90deg, #000 calc(100% - 96px), transparent calc(100% - 30px)); }
+.portal-nav.fade-start .portal-menu { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px); mask-image: linear-gradient(90deg, transparent, #000 48px); }
+.portal-nav.fade-start.fade-end .portal-menu { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 96px), transparent calc(100% - 30px)); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 96px), transparent calc(100% - 30px)); }
+.portal-more {
+  position: absolute; right: 4px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+  border: 0; border-radius: 50%; background: var(--surface-0); color: var(--blue-600); cursor: pointer;
+  box-shadow: 0 4px 14px -4px rgba(40, 70, 160, .3); transition: rotate var(--dur-2) var(--ease-out);
+}
+.portal-more[hidden] { display: none; }
+.portal-more.is-back { rotate: 180deg; }
+.portal-more svg { width: 16px; height: 16px; }
+.portal-more:focus-visible, .portal-menu > a:focus-visible, .portal-tool:focus-visible, .top-brand:focus-visible { outline: 2px solid var(--blue-600); outline-offset: -2px; }
+.portal-tools { flex: none; display: flex; align-items: center; gap: clamp(14px, 1.5vw, 24px); }
+.portal-tool { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-500); font-size: 14px; white-space: nowrap; }
+a.portal-tool:hover { color: var(--blue-600); }
+.portal-tool svg { flex: none; width: 16px; height: 16px; fill: currentColor; }
+.portal-user {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 5px; border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--surface-0) 60%, transparent); color: var(--ink-900); font-size: 15px; white-space: nowrap;
+}
+.portal-user i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--blue-600); color: var(--surface-0); font-style: normal; font-size: 15px; }
+.portal-user svg { width: 10px; height: 10px; margin-left: 10px; fill: var(--ink-400); }
+@media (max-width: 1279px) {
+  .portal-tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* icons only; names stay for screen readers */
+  .portal-tool svg { width: 18px; height: 18px; }
+}
+@media (max-width: 899px) {
+  :root { --header: 96px; }
+  .topbar { flex-wrap: wrap; align-content: start; height: var(--header); padding-inline: 12px; column-gap: 12px; row-gap: 0; }
+  .top-brand, .portal-tools { height: 52px; }
+  .portal-tools { margin-left: auto; }
+  .portal-nav { order: 3; flex: 0 0 calc(100% + 24px); height: 44px; margin-inline: -12px; }
+  .portal-menu { padding-inline: 4px; }
+  .portal-menu > a { padding-inline: 14px; font-size: 14px; }
+  .portal-more { display: none; }
+  .portal-nav.fade-end .portal-menu { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+  .portal-nav.fade-start.fade-end .portal-menu { -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 40px), transparent); }
+}
+@media (max-width: 480px) {
+  .top-brand { gap: 8px; font-size: 15px; }
+  .top-brand img { width: 26px; height: 26px; }
+  .portal-tool { display: none; }
+  .portal-user { padding-right: 5px; }
+  .portal-user span, .portal-user svg { display: none; }
+}
 .primary-action {
   display: inline-flex;
   align-items: center;
@@ -348,7 +387,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .story-bg .so.edge-l { left: max(16px, calc(50% - 700px));  -webkit-mask-image: linear-gradient(160deg, #000 45%, transparent 92%); mask-image: linear-gradient(160deg, #000 45%, transparent 92%); }
 @media (prefers-reduced-motion: no-preference) {
   .story-bg .so { transition: opacity 900ms var(--ease-out), translate 1000ms var(--ease-out); transition-delay: 120ms; }
-  section:not(:has(> .wrap > .section-heading.is-in)) .story-bg .so:not(.blank-l):not(.blank-r) { opacity: 0; translate: 0 16px; }
+  section:not(:has(> .wrap > .section-heading.is-in)) .story-bg .so { opacity: 0; translate: 0 16px; }
 }
 @media (max-width: 1099px) { .story-bg .so { display: none; } }
 
@@ -357,7 +396,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background:
     radial-gradient(36% 44% at var(--b1x, 6%) var(--b1y, 18%), color-mix(in srgb, var(--aur-sky) 30%, transparent), transparent 70%),
     radial-gradient(32% 40% at var(--b2x, 94%) var(--b2y, 72%), color-mix(in srgb, var(--aur-lavender) 26%, transparent), transparent 70%),
-    radial-gradient(28% 36% at var(--b3x, 58%) var(--b3y, 104%), color-mix(in srgb, var(--aur-mint) 22%, transparent), transparent 70%);
+    radial-gradient(28% 36% at var(--b3x, 58%) var(--b3y, 104%), color-mix(in srgb, var(--aur-peri) 24%, transparent), transparent 70%);
 }
 #comparison   { --b1x: 90%; --b1y: 8%;  --b2x: 4%;  --b2y: 78%; --b3x: 50%; --b3y: 110%; }
 #scenarios    { --b1x: 8%;  --b1y: 88%; --b2x: 92%; --b2y: 18%; --b3x: 40%; --b3y: -6%; }
@@ -419,51 +458,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .gkx-cap-indicator { background: linear-gradient(180deg, var(--aur-cyan), var(--aur-violet)); box-shadow: var(--shadow-gkx-cap-tabs-button-aria-selected-true-before); }
 
 
-     .top-nav { position: relative; }
-     .top-nav a[aria-current]::after { content: none; }
-     .top-nav-indicator { position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
-       border-radius: var(--r-xs) var(--r-xs) 0 0; background: var(--blue-600);
-       transition: transform var(--dur-3) var(--ease-in-out); }
-     .topbar { transition: none; border-bottom-color: transparent; }
-     .topbar.is-scrolled { border-bottom-color: var(--line-200); box-shadow: var(--shadow-1); background: color-mix(in srgb, var(--surface-0) 94%, transparent); }
-     .header-cta { opacity: 0; transform: translateY(-4px); pointer-events: none; min-height: 34px; padding: 6px 14px;
-       border-radius: var(--r-sm); background: var(--blue-600); color: #fff; font-size: var(--fs-sm); font-weight: var(--fw-semibold);
-       transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out); }
-     .topbar.show-cta .header-cta { opacity: 1; transform: none; pointer-events: auto; }
-     .topbar:not(.is-scrolled) { background: transparent; backdrop-filter: none; border-bottom-color: transparent; box-shadow: none; }
-     .topbar.is-scrolled { backdrop-filter: blur(18px) saturate(160%); background: color-mix(in srgb, var(--surface-0) 72%, transparent); }
-     .top-nav-indicator { background: var(--grad-brand); }
-     .header-cta { background: var(--grad-brand); }
-     @media (max-width: 890px) { .top-nav { overflow-x: auto; scrollbar-width: none; }
-       .top-nav.fade-end { mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
-       .top-nav.fade-start { mask-image: linear-gradient(90deg, transparent, #000 24px); }
-       .top-nav.fade-start.fade-end { mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); } }
    
 html {scroll-padding-top: calc(var(--header) + 6px);}
-.topbar {z-index:20;}
-.top-end {justify-self:end;display:flex;align-items:center;}
-
-.top-nav a {font-weight:var(--fw-medium);}
 
 
 #comparison, #capabilities {background-color:var(--surface-0);}
 #scenarios {background-color:var(--surface-50);}
 #trial {background-color:var(--surface-air);}
-.top-nav-indicator {pointer-events:none;}
 .ui-icon {width:16px;height:16px;}
-@media(max-width:890px) {
- :root {--header:84px;}
- .topbar {grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding-block:6px 0;}
- .top-nav {grid-area:2 / 1 / 3 / -1;min-height:39px;justify-content:space-between;gap:16px;}
- .top-nav a {flex:none;}
- .top-brand img {width:25px;height:25px;}
- .header-cta {font-size:var(--fs-xs);padding:6px 9px;white-space:nowrap;}
-}
-@media(max-width:380px) {
- .topbar {padding-inline:12px;}
- .top-brand {gap:4px;font-size:12px;}
- .top-nav {gap:11px;}
-}
 
 
 .overview {
@@ -550,7 +552,17 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 .hero-title.is-splitting .l1 { background: none; color: var(--aur-blue); }
 .hero-title.is-splitting .line { perspective: 700px; }
 
-.hero-lead { max-width: 26em; margin-block: 22px 34px; color: var(--ink-500); font-size: var(--fs-lead); line-height: var(--lh-body); }
+.hero-lead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px .8em; max-width: 30em; margin-block: 20px 34px; color: var(--ink-500); font-size: clamp(15px, 1.15vw, 17px); line-height: 1.6; letter-spacing: .08em; }
+/* the promises are joined by short hairlines that warm from grey into the brand gradient: one step leads to the next */
+.hero-lead span { display: inline-flex; align-items: center; gap: .8em; }
+.hero-lead span + span::before { content: ""; flex: none; width: 22px; height: 1px; background: linear-gradient(90deg, var(--line-300), var(--dot)); }
+.hero-lead span:nth-child(2) { --dot: var(--blue-600); }
+.hero-lead span:nth-child(3) { --dot: color-mix(in srgb, var(--blue-600) 50%, var(--hs-violet)); }
+.hero-lead span:nth-child(4) { --dot: var(--hs-violet); }
+@media (max-width: 560px) {   /* two promises per line; no hairline at the start of a line */
+  .hero-lead { display: grid; grid-template-columns: repeat(2, max-content); }
+  .hero-lead span:nth-child(3)::before { content: none; }
+}
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn-glow {
@@ -572,16 +584,6 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 .btn-glow:active { scale: .97; }
 .btn-glow .ui-icon { transition: transform var(--dur-2) var(--ease-out); }
 .btn-glow:hover .ui-icon { transform: translateX(3px); }
-.btn-glass {
-  display: inline-flex; align-items: center; gap: 10px;
-  min-height: 52px; padding: 0 20px; border-radius: var(--r-md);
-  border: 1px solid var(--glass-light-line); background: color-mix(in srgb, var(--surface-0) 62%, transparent);
-  backdrop-filter: blur(14px) saturate(160%);
-  box-shadow: var(--shadow-btn-glass);
-  color: var(--ink-700); font-size: 15px; font-weight: var(--fw-medium);
-  transition: translate 260ms var(--ease-spring);
-}
-.btn-glass:hover { border-color: var(--amber-600); translate: 0 -2px; box-shadow: var(--shadow-btn-glass-hover); }
 
 
 .cite {
@@ -795,7 +797,7 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 }
 .hero-report-finding::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: var(--r-xs); background: var(--grad-brand); }
 .hero-report-finding span, .hero-report-next span { color: var(--blue-700); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
-.hero-report-finding p { margin-top: 4px; font-size: clamp(15px, 1.15vw, 17px); font-weight: var(--fw-semibold); line-height: 1.5; word-break: keep-all; text-wrap: balance; min-height: 3em; }
+.hero-report-finding p { margin-top: 4px; font-size: clamp(15px, 1.15vw, 17px); font-weight: var(--fw-semibold); line-height: 1.5; word-break: keep-all; text-wrap: balance; min-height: 1.5em; }
 #overview .hero-report-finding > span, #overview .hero-report-next > span { letter-spacing: .04em; }
 .hero-report-next { padding-block: 12px 10px; }
 .hero-report-next p { margin-top: 2px; color: var(--ink-500); font-size: var(--fs-sm); }
@@ -813,8 +815,6 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 
 
 /* ---------- 2 · Hero 研判工作台 ---------- */
-#overview .btn-glass .ui-icon { width: 16px; height: 16px; transition: transform var(--dur-2) var(--ease-out); }
-#overview .btn-glass:hover .ui-icon { transform: translateX(3px); }
 
 #overview .hero-report-tag[data-case-status] { display: inline-flex; align-items: center; gap: 6px; font: var(--fw-medium) 12px/1.2 var(--font-mono); color: var(--ink-500); }
 #overview .hero-report-tag[data-case-status]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #18b37e; box-shadow: 0 0 0 3px rgba(24, 179, 126, .14); }
@@ -932,7 +932,7 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
   background:
     radial-gradient(36% 44% at 12% 30%, color-mix(in srgb, var(--aur-sky) 30%, transparent), transparent 70%),
     radial-gradient(34% 44% at 88% 68%, color-mix(in srgb, var(--aur-lavender) 28%, transparent), transparent 70%),
-    radial-gradient(28% 34% at 55% 102%, color-mix(in srgb, var(--aur-mint) 22%, transparent), transparent 70%),
+    radial-gradient(28% 34% at 55% 102%, color-mix(in srgb, var(--aur-peri) 24%, transparent), transparent 70%),
     var(--surface-air);
 }
 #evidence::before {
@@ -1114,16 +1114,29 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 #evidence .ev-note { font-size: var(--fs-xs); color: var(--ink-500); }
 
 
-#evidence .ev-sources { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-6); margin-top: clamp(28px, 4vw, 48px); padding-top: var(--space-6); border-top: 1px solid color-mix(in srgb, var(--glass-shade) 10%, transparent); }
-#evidence .ev-sources-title { color: var(--ink-500); font-size: var(--fs-sm); white-space: nowrap; }
-#evidence .ev-sources-title b { font-size: 22px; font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; margin-right: 4px; background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
-#evidence .ev-ticker { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-#evidence .ev-ticker-track { display: flex; width: max-content; animation: ev-ticker 48s linear infinite; }
-#evidence .ev-ticker:hover .ev-ticker-track, #evidence .ev-ticker:focus-within .ev-ticker-track { animation-play-state: paused; }
-#evidence .ev-ticker ul { display: flex; gap: var(--space-2); margin: 0; padding: 0 var(--space-2) 0 0; list-style: none; }
-#evidence .ev-ticker li { padding: 6px 12px; border: 1px solid var(--glass-light-line); border-radius: var(--r-pill); background: color-mix(in srgb, var(--surface-0) 66%, transparent); color: var(--ink-700); font-size: var(--fs-sm); white-space: nowrap; box-shadow: var(--shadow-evidence-ev-ticker-li); }
-@keyframes ev-ticker { to { transform: translateX(-50%); } }
-#evidence.is-paused .ev-ticker-track { animation-play-state: paused; }
+/* the data sources open the chapter: three layers, 20+ kinds, before one conclusion is traced back to them */
+#evidence .ev-sources { display: grid; gap: 10px; margin: 0 0 clamp(22px, 2.6vw, 34px); }
+#evidence .ev-strata { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+#evidence .ev-strata > li {
+  position: relative; display: grid; align-content: start; gap: 10px; padding: 16px 16px 16px;
+  border-radius: var(--r-md); border: 1px solid var(--glass-light-line); background: color-mix(in srgb, var(--surface-0) 72%, transparent);
+}
+#evidence .ev-strata > li::before { content: ""; position: absolute; left: 16px; right: 16px; top: 0; height: 3px; border-radius: 0 0 var(--r-pill) var(--r-pill); background: var(--grad-brand); opacity: var(--depth); }
+#evidence .ev-strata > li:nth-child(1) { --depth: .45; }
+#evidence .ev-strata > li:nth-child(2) { --depth: .7; }
+#evidence .ev-strata > li:nth-child(3) { --depth: 1; }
+#evidence .ev-stratum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; }
+#evidence .ev-stratum b { color: var(--ink-900); font-size: var(--fs-body); font-weight: var(--fw-semibold); }
+#evidence .ev-stratum b em { margin-right: 6px; color: var(--ink-400); font: var(--fw-semibold) var(--fs-xs)/1 var(--font-mono); font-style: normal; }
+#evidence .ev-strata ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+#evidence .ev-strata ul li { padding: 4px 11px; border: 1px solid var(--glass-light-line); border-radius: var(--r-pill); background: var(--surface-0); color: var(--ink-700); font-size: var(--fs-sm); }
+#evidence .ev-sources-note { margin: 0; color: var(--ink-500); font-size: var(--fs-sm); text-align: center; }
+@media (max-width: 899px) {
+  #evidence .ev-strata { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #evidence .ev-strata > li { grid-template-columns: 11em minmax(0, 1fr); align-items: center; padding: 10px 14px 10px 18px; }
+  #evidence .ev-strata > li::before { left: 0; right: auto; top: 10px; bottom: 10px; width: 3px; height: auto; border-radius: 0 var(--r-pill) var(--r-pill) 0; }
+  #evidence .ev-stratum { display: grid; gap: 2px; }
+}
 
 
 @media (max-width: 980px) {
@@ -1134,7 +1147,7 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
   #evidence .ev-workbench { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   #evidence .ev-stop:nth-child(2) { --indent: 12px; }
   #evidence .ev-stop:nth-child(3) { --indent: 24px; }
-  #evidence .ev-sources { grid-template-columns: 1fr; gap: var(--space-3); }
+  #evidence .ev-strata > li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 10px 12px 12px 16px; }
 }
 
 #evidence .ev-report, #evidence .ev-stage, #evidence .ev-provenance { min-width: 0; }
@@ -1967,16 +1980,62 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
   #capabilities .cap-tabrail::before, #capabilities .cap-tabrail::after { top: auto; bottom: 4px; height: 46px; }   /* edge fades cover the tab row only, not the title */
 }
 
-.story-bg--trial    { background: radial-gradient(520px 280px at 50% 30%, var(--tint-trial), transparent 72%); }
-/* 试用 · your turn: the two loose sheets come back behind the input (kept as in the previous version, at full strength) */
-.story-bg--trial .so { opacity: 1; filter: drop-shadow(0 14px 22px rgba(70, 110, 210, .18)); }
-.story-bg--trial .so.blank-l { top: 128px; width: 230px; right: calc(50% + 250px); rotate: -8deg; }
-.story-bg--trial .so.blank-r { top: 150px; width: 210px; left: calc(50% + 270px); rotate: 7deg; }
-@media (prefers-reduced-motion: no-preference) {
-  .story-bg--trial .so.blank-l svg { animation: so-drift 11s ease-in-out infinite; }
-  .story-bg--trial .so.blank-r svg { animation: so-drift 13s ease-in-out -4s infinite reverse; }
+/* ---------- 2 · 解决什么: four decision pains, each crossed out and answered ---------- */
+#solutions { background-color: var(--surface-50); --b1x: 92%; --b1y: 12%; --b2x: 6%; --b2y: 80%; --b3x: 50%; --b3y: 108%; }
+.story-bg--solutions { background: radial-gradient(560px 300px at 50% 0%, var(--tint-solutions), transparent 72%); }
+.sol-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); margin: 0; padding: 0; list-style: none; }
+.sol-card {
+  display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; border-radius: var(--r-lg);
+  background: var(--pc-bg); border: 1px solid var(--pc-edge); box-shadow: var(--pc-shadow);
+  transition: translate var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
 }
-@keyframes so-drift { 50% { transform: translateY(-6px) rotate(1.2deg); } }
+.sol-card:hover { translate: 0 -3px; box-shadow: var(--pc-shadow), 0 20px 36px -26px rgba(50, 80, 170, .45); }
+.sol-pain, .sol-fix { display: grid; align-content: start; gap: 6px; margin: 0; }
+.sol-pain { padding: 18px 20px 24px; background: var(--pc-sub); }
+.sol-pain b { color: var(--ink-400); font-size: 19px; font-weight: var(--fw-semibold);
+  text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--blue-400); }   /* the pain, crossed out */
+.sol-pain span { color: var(--ink-500); font-size: var(--fs-sm); line-height: 1.65; text-wrap: pretty; }
+.sol-fix { position: relative; padding: 26px 20px 16px; }
+.sol-fix::before {   /* the turn from pain to answer */
+  content: "↓"; position: absolute; left: 18px; top: -14px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--grad-brand); color: var(--surface-0); font-size: 13px; box-shadow: 0 0 0 4px var(--surface-0);
+}
+.sol-fix b { color: var(--ink-900); font-size: 22px; font-weight: var(--fw-semibold); }
+.sol-fix span { color: var(--ink-700); font-size: var(--fs-sm); line-height: 1.7; text-wrap: pretty; }
+.sol-link { display: block; padding: 12px 20px 16px; border-top: 1px dashed var(--pc-rule); color: var(--blue-700); font-size: var(--fs-sm); font-weight: var(--fw-medium); }   /* the answer's output; opens it in 03 */
+.sol-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1099px) { .sol-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .sol-grid { grid-template-columns: minmax(0, 1fr); }
+  .sol-pain { padding: 14px 16px 20px; }
+  .sol-fix { padding: 22px 16px 12px; }
+  .sol-link { padding: 10px 16px 14px; }
+}
+/* ---------- the seven steps of the story, as a quiet rail on the right (wide screens only) ---------- */
+.story-rail { display: none; }
+@media (min-width: 1280px) {
+  .story-rail {
+    position: fixed; right: 18px; top: 50%; z-index: 15; display: grid; gap: 2px; translate: 0 -50%;
+    opacity: 0; visibility: hidden; transition: opacity var(--dur-3) var(--ease-out), visibility 0s linear var(--dur-3);
+  }
+  .story-rail.is-on { opacity: 1; visibility: visible; transition: opacity var(--dur-3) var(--ease-out); }
+  .story-rail::before { content: ""; position: absolute; right: 4px; top: 12px; bottom: 12px; width: 1px; background: var(--line-300); }
+  .story-rail a { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 24px; color: var(--ink-500); font-size: var(--fs-xs); }
+  .story-rail a > span {
+    display: inline-flex; gap: 6px; padding: 3px 10px; border-radius: var(--r-pill); white-space: nowrap;
+    background: color-mix(in srgb, var(--surface-0) 88%, transparent); box-shadow: var(--shadow-1);
+    opacity: 0; translate: 6px 0; transition: opacity var(--dur-2) var(--ease-out), translate var(--dur-2) var(--ease-out);
+  }
+  .story-rail a > span b { color: var(--ink-400); font: var(--fw-semibold) var(--fs-xs)/1.5 var(--font-mono); }
+  .story-rail:hover a > span, .story-rail:focus-within a > span { opacity: 1; translate: 0 0; }
+  .story-rail a > i { position: relative; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--line-300); box-shadow: 0 0 0 3px var(--surface-0); transition: background-color var(--dur-2), scale var(--dur-2) var(--ease-out); }
+  .story-rail a:hover > i { background: var(--blue-300); }
+  .story-rail a[aria-current] { color: var(--blue-700); font-weight: var(--fw-medium); }
+  .story-rail a[aria-current] > i { background: var(--grad-brand); scale: 1.25; }
+  .story-rail a:focus-visible { outline: none; }
+  .story-rail a:focus-visible > span { outline: 2px solid var(--blue-600); outline-offset: 1px; }
+}
+.story-bg--trial    { background: radial-gradient(520px 280px at 50% 30%, var(--tint-trial), transparent 72%); }
 
 #trial { padding-block: var(--section-pad); background: var(--surface-0); }
 .dawn-trial { max-width: 940px; }
@@ -2043,7 +2102,6 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
 :where(button, a, input, textarea, summary):focus-visible {outline-offset:3px;}
 
-#evidence .ev-ticker.is-paused .ev-ticker-track {animation-play-state:paused;}
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -2058,10 +2116,6 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   .js [data-reveal] { opacity: 1; transform: none; }
 
 
-  #evidence .ev-ticker-track { animation: none; width: auto; }
-  #evidence .ev-ticker-track ul[aria-hidden] { display: none; }
-  #evidence .ev-ticker ul { flex-wrap: wrap; }
-  #evidence .ev-ticker { mask-image: none; }
 
 
   #evidence .ev-mark-unit::before, #evidence .ev-citations button.just-arrived::after { animation: none; transition: none; }
@@ -2084,17 +2138,31 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
 <symbol id="role-civic" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5v2H3zM4 20h16M6 12v5m4-5v5m4-5v5m4-5v5"/></symbol>
       <symbol id="role-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6L4 19a1.25 1.25 0 0 0 1 2h14a1.25 1.25 0 0 0 1-2L14 9V3M7 14h10"/></symbol>
       <symbol id="role-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 3v3m4-3v3m4 4h3m-3 4h3m-7 4v3m-4-3v3m-7-7h3m-3-4h3"/><rect x="10" y="10" width="4" height="4" rx=".5"/></symbol>
+<symbol id="pi-grid" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="5.6" height="5.6" rx="1.3"/><rect x="8.9" y="1.5" width="5.6" height="5.6" rx="1.3"/><rect x="1.5" y="8.9" width="5.6" height="5.6" rx="1.3"/><rect x="8.9" y="8.9" width="5.6" height="5.6" rx="1.3"/></symbol>
+<symbol id="pi-case" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M5.4 4V3.1A1.6 1.6 0 0 1 7 1.5h2a1.6 1.6 0 0 1 1.6 1.6V4H13a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM6.9 4h2.2v-.8a.2.2 0 0 0-.2-.2H7.1a.2.2 0 0 0-.2.2z"/><rect x="1" y="8" width="14" height="1.3" fill="#fff" fill-opacity=".55"/></symbol>
+<symbol id="pi-bell" viewBox="0 0 16 16"><path d="M8 1.4a1 1 0 0 1 1 1v.7a4.5 4.5 0 0 1 3.5 4.4v2.8l1.2 1.7a.6.6 0 0 1-.5.9H2.8a.6.6 0 0 1-.5-.9l1.2-1.7V7.5A4.5 4.5 0 0 1 7 3.1v-.7a1 1 0 0 1 1-1zm-1.7 12.4h3.4a1.7 1.7 0 0 1-3.4 0z"/></symbol>
+<symbol id="pi-chev" viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="pi-caret" viewBox="0 0 12 12"><path d="M2.5 4.5h7L6 8.6z"/></symbol>
 </svg>
 <a class="skip-link" href="#main">跳到主要内容</a>
 <header class="topbar">
-  <a class="top-brand" href="#overview" aria-label="AI 战略咨询平台首页">
+  <a class="top-brand" href="https://icapk.github.io/gkx-ai-strategy-portal/" aria-label="深圳国际科技信息中心 首页">
     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAACRVJREFUeAGNVgdUVFca/ubNDGXoXYZqBEGDiQYrekDEigZ7W3RtJ2A9keCCXQP2jp3BtmuUrIg1VkSxKxZiRVEERKR3GAZm5v1730ONJkc395x5896992/fXyX48pIIDxO7ng46pW+EVGE3nEii5HU6Q+GIk0sbJcTnkK76lDQ/aV1dcXYZu87/X4afWZyiTXh/zrHjUU1BgayFlREXPskPIT29YG1uBJ2eR1F5HVJu5mD3nmsoqtRArlSStjB9YGPWnvOMXo+/uThgKWcWuKtK5jZPH7M9jYSl54kWb02jf61NEb+1Wj2dvvqCklMy6f2K2pBCBq7RvGnAzoo/eP2F+SdLZuAR6m0W4KD1Mqi30Oau4Pw7uSHh8H1wDIvjqZnw7+iKZ6/KEP7zb9BreUhlHNQaLdz7b4a5iSEa81ZJvqJaK4vABN7YY4CS8ZR+1jIDj+FfK/w2aZfGpYoa19Y3Umh0MkWsPkdPs0upqKxW3Nc0aqmxSUc1dRqaveospdzMpnuPC+jc9Wxq0GjFO3PZvkmPzTqFS4jyY8NkHwnkDZ16P4wa6c2F9GmLhRtTsSwiCJpGPWaP6wJ1oxYBQ7ehpqQebds7QcIT7j8uQBs3c4SP8kVJhRo+HnYgArqM3YW1kX2g0/FS1UXDfOSf+IuVUtPA+MbuwZtF7fpPPUAjZyZS0NgE0RpT5XRKf1RAmTml1HFEPNm2WUJ2XgtpyIyDdOvBGzqZlkWGzj+KtPtPPqDRkYdJz5yu0+updffVZBqoKv7YSonxN7NGyF2i9WWVahJ+Wp2eJkQcoqzccgoesZHuMGGwjiBHn8Ui0xoGdV5hNX09dAdt2n+boIyijMxC8h+wjErK6+kfUclMUZ0oVFiylvP1xt6Tu33wnVnPeFq16xrx7Hw+85/f+D3snafBYzbSGtVVMu28gjz6bqLdRzPo+u/59Ka4hvLeVtGA6QcpOTWTrme8Jq7tYtpy4DZ17R0r0gprefxVmrMuhaLXnCOzwIRaiGmo9HU1+GqheGHrwXSKXt8c9rCYSWl3csnIdzmZt136QVv/kGbYBaZdh+8UYb7z6C0ZtJxPRh2WUVZeOdm7zGbC0+lGRj7FJ90TDZG1+VkPp842EkX7eVudTKxmPEyNgJGhDC/zK1FR3SCGeuDQHVA4WyHE3xMOHIfgQe3Qt3srMTDO38hGSydLzIk6hD2qCZCxc8fA9WgqqsHppDB4u9vCpYUFM4pEGJW+K1BLZYs5GFv0Cwvrgbj9t6A6dA+lFfWYNmsvBCNNXa3FyxdSn2HTyiGisLhfbmPCouN4llOG3j/sx4lD02BrqcDYWb9CZiSHoYs1vmJKDgvbBwkDkFmK14XVGD+uMyRGdmM4xte1Vyd3pN19DQUjcLI3Q3GFDqt3XAGDQhQ4Y7Ifxk7ZB/N2MbhxOwfejGFVZQOCvnOFY5slaB+8ATFz+kDboBWFLN+WhtxnJSitrIejnRlDqwkDGUo8J3eR8Tpe3sLGFEfiRjFNquDsYI7vvnXBvSdvIZQXBj9GsLz0md5TFD45MhHzp/r/kVCrh4l/VXWad+ABN+7mwbO1A+ytTTAkyAsyKQcDeSWI1xszlqz+s6ehgRSt3WyYhhLomJb0rqybafVo28ruA3/VmtFgkYp/Ljgmfgv+LCqrwwdpYsIRpOxAUFar40VewjvbZqJksqZSViUeZ5Wgc9BKEZKHd/LQwUcpEmsYzDYeC5uZs1/8L+nwa++CfbGDMfjHQ+J+O/8VDDYdJPLmgtK5U0s8yi5lAEnQsVcssvPKUVhSJ0hTsz0qOnPtJXw87XDn4nxRYxMLI6yeO0DsXSwbUP1Oe+Hb2cUKSeeeYkXCdViaGWLzwXQ8vDIfTl1WQSpUeCYkkrWxLm1sRZrMmzFo5WKDE2lZYL0zmyNNxZFtrJ8JFwVhiWce43jiD9A0aaF+3dxlTJUWCJ6wD8NZJM5gEdrEYGb5B44JuJ9ZiOlLf4PCwUy8qy6owgtGp9o+EUcuPGuGmBW1g4npQGPZMU5S8WDd21I1z0oSDNzmYXxkEk5deYmA3suRfn42wJgLVl7OKsZZFgyV7H3vobuorG3A0+dFot1yWbPDebUWTy79hIlh8Thw6jFCo5IhdY5CPYveSrUO6qojcZw671yRQums38V6npUJh8SNo5GwPQW1b7Zi0aJExE4PgL7p0+YtWChnaDTUNLHU4YWuAJ4VivXz+mNK+DbU5WzCuWM3cFYVCnNjCWLjr0LWwkGH3NxqQTWJwmdWcFOtyYk39xZwASFbUNHIozKvBK8exmLqLBUWLhoDv++3wZT5T8hNno0XQhR62pvD3d0Gx4/+jue3ohE6aSvOJM+BbeuFkNuZw4ed3T05E4pWCyCRvgzSZCddlHwo4IG7yz2lNZZ9e3ri++BvsGL3ddy//gJvMxaBs5+F08dmw4J19HW7ryGDpYUAZccOzoiJ6I03rJyNGb4JZQWbITGbgejYYRgc4Inz117hwMFbKDS0LK67PE0Ie/59A+ZrL02xfhGwQxdiYsTFbTiF9OxqBPt5wMjpJ6xZFwpXVhfDZ+zFk7wadPByhJYRpZ15hNDsIiSrJmLa7EGQ2EXi6uVoBLGSV/W6GGbWlihR2FDdxbAW793x8dTGGXqP9pDZdHsaNaqdVMccvSzuAl7emgff0Sp8Z8ehol6OcRO6wbeto0h4+1EBdmxPRW6xGr+qxiHp9GPk5RRhZHB7Me8SLuaycD7sXF+aVoLPjI8yw5YhXmaBO/Ude20gdUMTGXy9lIy8l1DApH+T3GUu3WT90KbLSjp6IZOsvomhzOwSsvZbTVNY07X1mEdVNQ3UqutKMg9U8Qq3fo740xD156lN15hz4kXtpanS53pFnYXXYj6GzSaFt+fC3kgGzsQA/0m8g/LCGhxh+cq6Otr1WIv+nd2xSojQsJ6w/XYZX2xsU1JzKUzIAGG0+CTEvzQISxXeE4M5h24ntAVv0MJagenh/ujVxR1uSktWiAmFrIayjg8VC7BytZ43dlQ26Epu9Wt4svvm5yD8ksD35xITex873nlQpMTAYiD7dGepYcz2ieM4jYR0+aQp+6+0NGNL7du08nd09DmG/wNlULanzmQBwQAAAABJRU5ErkJggg==" alt="" width="30" height="30">
     <span>深圳国际科技信息中心</span>
   </a>
-  <nav class="top-nav" aria-label="页面章节"><a href="#overview" aria-current="location">概览</a><a href="#comparison">对照</a><a href="#evidence">证据</a><a href="#scenarios">场景</a><a href="#capabilities">能力</a><a href="#trial">试用</a><span class="top-nav-indicator" aria-hidden="true"></span></nav>
-  <div class="top-end"><a class="header-cta" href="#trial" tabindex="-1" aria-hidden="true">试用研判</a></div>
+  <nav class="portal-nav" aria-label="平台模块">
+    <div class="portal-menu"><a href="https://icapk.github.io/gkx-ai-strategy-portal/">首页</a><a>科学研究</a><a>未来教育</a><a>科技评价</a><a href="#overview" aria-current="page">战略咨询</a><a>应用管理</a><a>语音模块</a><a>关键数据更新订阅推送系统</a><a>科技情报挖掘</a><a>AI战略咨询</a><a>AI教育</a><a>AI科研</a><a>权限管理</a><a>审核工作台</a><a>集群服务</a></div>
+    <button class="portal-more" type="button" aria-label="更多模块" hidden><svg aria-hidden="true" focusable="false"><use href="#pi-chev"></use></svg></button>
+  </nav>
+  <div class="portal-tools">
+    <span class="portal-tool"><svg aria-hidden="true" focusable="false"><use href="#pi-grid"></use></svg><span>工作台</span></span>
+    <a class="portal-tool" href="https://icapk.github.io/gkx-ai-strategy-portal/portal-ticket-service.html?v=20261013-arco-buttons-1"><svg aria-hidden="true" focusable="false"><use href="#pi-case"></use></svg><span>待办中心</span></a>
+    <span class="portal-tool"><svg aria-hidden="true" focusable="false"><use href="#pi-bell"></use></svg><span>消息中心</span></span>
+    <span class="portal-user" aria-label="当前用户：访客"><i aria-hidden="true">q</i><span>访客</span><svg aria-hidden="true" focusable="false"><use href="#pi-caret"></use></svg></span>
+  </div>
 </header>
 
+<nav class="story-rail" aria-label="本页内容"><a href="#overview"><span><b>01</b>认识平台</span><i aria-hidden="true"></i></a><a href="#solutions"><span><b>02</b>解决什么</span><i aria-hidden="true"></i></a><a href="#capabilities"><span><b>03</b>怎么工作</span><i aria-hidden="true"></i></a><a href="#evidence"><span><b>04</b>为何可信</span><i aria-hidden="true"></i></a><a href="#comparison"><span><b>05</b>有何不同</span><i aria-hidden="true"></i></a><a href="#scenarios"><span><b>06</b>怎么用</span><i aria-hidden="true"></i></a><a href="#trial"><span><b>07</b>现在就试</span><i aria-hidden="true"></i></a></nav>
 <main id="main">
 
 <section class="overview" id="overview" aria-labelledby="overview-title">
@@ -2110,15 +2178,14 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
     <div class="hero-copy">
       <p class="hero-chip" data-hero-piece><span class="live-dot" aria-hidden="true"></span>面向政府 · 科研院所 · 科技企业</p>
       <h1 id="overview-title" class="hero-title"><span class="line l1">AI 战略</span><span class="line l2">咨询平台</span></h1>
-      <p class="hero-lead" data-hero-piece><span class="ph">查看产业招引、科研选题</span><span class="ph">和技术投入的研判结论与依据。</span></p>
+      <p class="hero-lead" data-hero-piece><span>看清市场</span><span>看准机会</span><span>看透对手</span><span>看见风险</span></p>
       <div class="hero-actions" data-hero-piece>
-        <a class="btn-glow primary-action" href="#trial"><span>试用研判</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
-        <a class="btn-glass" href="#evidence" data-hero-evidence="1">查看研判依据<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+        <a class="btn-glow primary-action" href="https://icapk.github.io/gkx-report-workbench-preview/#"><span>开始探索</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
       </div>
       <ul class="hero-stats" data-hero-piece aria-label="平台概况">
         <li><b data-count="8">8</b><span>类研判能力</span></li>
         <li><b data-count="3">3</b><span>个研判 Agent</span></li>
-        <li><b data-count="16">16</b><span>类数据来源</span></li>
+        <li><b data-count="20" data-suffix="+">20+</b><span>类数据来源</span></li>
       </ul>
     </div>
 
@@ -2136,7 +2203,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
         <ellipse class="orbit o-main"/><ellipse class="orbit o-outer"/><ellipse class="orbit o-inner"/>
       </svg>
       <div class="hud-labels" aria-hidden="true">
-        <span class="hud-label" data-angle="-128"><i></i>检索 · 16 类数据</span>
+        <span class="hud-label" data-angle="-128"><i></i>检索 · 20+ 类数据</span>
         <span class="hud-label" data-angle="-48"><i></i>交叉核验</span>
         <span class="hud-label" data-angle="128"><i></i>引用 · 3 条</span>
       </div>
@@ -2173,16 +2240,16 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
     </div>
   </form>
   <div class="hero-report-body">
-    <p class="hero-report-category" data-report-row><span data-case-field="category">产业招引</span><span>编号 <b data-case-field="docno">ZY-2612-018</b></span><span>2026.12</span></p>
+    <p class="hero-report-category" data-report-row><span data-case-field="category">产业招引</span></p>
     <div class="hero-report-finding" data-report-row>
       <span>一、研判结论</span>
-      <p data-case-field="conclusion">优先对接<wbr>拥有量产验证能力的<wbr><span class="nb">核心零部件企业。<span class="cite cite-sup">1</span></span></p>
+      <p data-case-field="conclusion">优先对接<wbr>有量产验证的<wbr><span class="nb">核心零部件企业。<span class="cite cite-sup">1</span></span></p>
     </div>
     <div class="hero-report-next" data-report-row>
       <span>二、行动建议</span>
-      <p data-case-field="action">先圈定关键部件方向，再核查样机验证和产业配套条件。</p>
+      <p data-case-field="action">先圈定部件方向，再核查验证与配套。</p>
     </div>
-    <p class="hero-report-note" data-report-row><sup>1</sup><span data-case-field="note">产业链调研纪要 · 第 2 页 · §2.1 调研范围</span></p>
+    <p class="hero-report-note" data-report-row><sup>1</sup><span data-case-field="note">产业链调研纪要 · §2.1</span></p>
   </div>
   <div class="hero-report-bottom" data-report-row>
     <div class="hq-follow"><span>继续问</span><a href="#evidence" data-hero-evidence="1">依据是什么？</a><a href="#scenarios">下一步怎么做？</a></div>
@@ -2195,86 +2262,136 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   </div>
   <a class="hero-scroll" href="#comparison" aria-label="向下浏览"><span class="mouse" aria-hidden="true"><i></i></span></a>
 </section>
-<section id="comparison" class="chapter">
-  <div class="story-bg story-bg--compare" aria-hidden="true"><i class="so edge-r book"><svg viewBox="0 0 130 112" focusable="false"><defs><linearGradient id="sb-p3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eeff"/></linearGradient><linearGradient id="sb-sp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fbcf6"/><stop offset="1" stop-color="#c9daf9"/></linearGradient></defs><rect x="10" y="8" width="106" height="94" rx="10" fill="url(#sb-p3)" stroke="#d6e2fa"/><path d="M10 18a10 10 0 0 1 10-10h6v94h-6a10 10 0 0 1-10-10z" fill="url(#sb-sp)"/><rect x="38" y="22" width="58" height="7" rx="3.5" fill="#7fa6f3"/><rect x="38" y="36" width="40" height="5" rx="2.5" fill="#d6e2fb"/><rect x="40" y="72" width="10" height="18" rx="2.5" fill="#bcd0f8"/><rect x="55" y="63" width="10" height="27" rx="2.5" fill="#9dbaf5"/><rect x="70" y="54" width="10" height="36" rx="2.5" fill="#7aa0f2"/><rect x="85" y="45" width="10" height="45" rx="2.5" fill="#5b88ef"/></svg></i></div>
+<section id="solutions" class="chapter" aria-labelledby="sol-title">
+  <div class="story-bg story-bg--solutions" aria-hidden="true"></div>
   <div class="wrap">
     <header class="section-heading" data-reveal>
-      <p class="story-lead">你提出一个问题，它交付的<em>不止一句回答</em></p>
-      <div><h2><span class="ph">同一个问题，</span><span class="ph">三种交付</span></h2></div>
-      
+      <div><h2 id="sol-title"><span class="ph">每个决策痛点，</span><span class="ph">都有对应<em>解法</em></span></h2></div>
+      <p class="section-sub">把不确定性，转化为可复核的判断</p>
     </header>
-    <div class="compare-board" data-reveal style="--i:1">
-  <div class="compare-toolbar">
-    <div class="case-switch" data-case-switch data-source="compare">
-      <button type="button" class="case-switch-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="切换研判问题">
-        <svg class="hq-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <strong data-case-question>具身智能产业，该优先招引哪类企业？</strong>
-        <svg class="ui-icon case-chevron" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
-      </button>
-      <ul class="case-switch-menu" role="listbox" aria-label="研判问题" hidden>
-        <li role="option" tabindex="-1" data-case="government" aria-selected="true">具身智能产业，该优先招引哪类企业？</li>
-        <li role="option" tabindex="-1" data-case="institute" aria-selected="false">科研院所该优先布局具身智能哪些方向？</li>
-        <li role="option" tabindex="-1" data-case="enterprise" aria-selected="false">科技企业该如何分阶段投入具身智能？</li>
-      </ul>
-    </div>
-    <div class="gkx-compare-controls" role="group" aria-label="选择对比维度">
-      <i class="compare-thumb" aria-hidden="true"></i>
-      <button type="button" aria-pressed="true" data-dimension="output">结论形式</button>
-      <button type="button" aria-pressed="false" data-dimension="source">依据来源</button>
-      <button type="button" aria-pressed="false" data-dimension="trace">可追溯性</button>
-      <button type="button" aria-pressed="false" data-dimension="depth">研判深度</button>
-        <button type="button" aria-pressed="false" data-dimension="use">适用场景</button>
-    </div>
-  </div>
-  <div class="gkx-outputs" data-active-dimension="output">
-      <div class="compare-rowlabels" aria-hidden="true"><span></span><span></span><div class="rl-rows"><span data-row="output">结论形式</span><span data-row="source">依据来源</span><span data-row="trace">可追溯性</span><span data-row="depth">研判深度</span><span data-row="use">适用场景</span></div></div>
-      <article class="gkx-output gkx-output-chat">
-        <div class="compare-colhead"><h3>对话答复</h3></div><div class="gkx-output-meta"><span class="gkx-depth" data-level="1" aria-hidden="true"><i></i><i></i><i></i></span><span>快速答复</span></div>
-        <div class="gkx-output-paper">
-          <div class="gkx-chat-answer gkx-focus" data-detail="output"><span data-cf="chat.output">按核心零部件、整机和应用场景找候选企业。</span></div>
-          <p class="gkx-focus gkx-source-line" data-detail="source"><b>来源</b> <span data-cf="chat.source">对话里的产业背景</span></p>
-          <p class="gkx-focus gkx-source-line" data-detail="trace"><b>追溯</b> <span data-cf="chat.trace">回看前文</span></p>
-          <p class="gkx-focus gkx-source-line" data-detail="depth"><b>深度</b> <span data-cf="chat.depth">初筛方向</span></p>
-<p class="gkx-focus gkx-source-line" data-detail="use"><b>适用</b> <span data-cf="chat.use">初步了解方向</span></p>
-        </div>
-      </article>
-      <article class="gkx-output gkx-output-files">
-        <div class="compare-colhead"><h3>资料摘要</h3></div><div class="gkx-output-meta"><span class="gkx-depth" data-level="2" aria-hidden="true"><i></i><i></i><i></i></span><span>资料整理</span></div>
-        <div class="gkx-output-paper">
-          <div class="gkx-file-top gkx-focus" data-detail="output"><i></i><span><b data-cf="files.title">候选企业资料</b><small data-cf="files.sub">企业概况与产业布局</small></span></div>
-          <p class="gkx-focus gkx-source-line" data-detail="source"><b>来源</b> <span data-cf="files.source">企业资料、产业目录</span></p>
-          <p class="gkx-focus gkx-source-line" data-detail="trace"><b>追溯</b> <span data-cf="files.trace">查资料原条目</span></p>
-          <p class="gkx-focus gkx-source-line" data-detail="depth"><b>深度</b> <span data-cf="files.depth">按条件整理资料</span></p>
-<p class="gkx-focus gkx-source-line" data-detail="use"><b>适用</b> <span data-cf="files.use">招商资料查阅</span></p>
-        </div>
-      </article>
-      <article class="gkx-output gkx-output-report">
-        <div class="compare-colhead"><h3>研判报告与证据包</h3></div><div class="gkx-output-meta"><span class="gkx-depth" data-level="3" aria-hidden="true"><i></i><i></i><i></i></span><span>可复核研判</span></div>
-        <div class="gkx-output-paper">
-          <div class="gkx-report-top gkx-focus" data-detail="output"><span>研判结论</span><b data-cf="report.output">优先对接拥有量产验证能力的核心零部件企业。</b></div>
-          <p class="gkx-focus gkx-source-line" data-detail="source"><b>来源</b> <span data-cf="report.source">产业、政策和企业材料</span></p>
-          <p class="gkx-focus gkx-source-line" data-detail="trace"><b>追溯</b> <a href="#evidence" data-hero-evidence="1">查看引用 <span class="cite">1</span><span class="cite">2</span><span class="cite">3</span></a></p>
-          <p class="gkx-focus gkx-source-line" data-detail="depth"><b>深度</b> <span data-cf="report.depth">核对验证能力，安排对接顺序</span></p>
-<p class="gkx-focus gkx-source-line" data-detail="use"><b>适用</b> <span data-cf="report.use">招引上会材料</span></p>
-        </div>
-      </article>
-    </div>
-    </div>
+    <ol class="sol-grid" data-reveal style="--i:1">
+      <li class="sol-card">
+        <p class="sol-pain"><b>看不清</b><span>信息散，格局说不清</span></p>
+        <p class="sol-fix"><b>看清市场</b><span>一张图看清上下游与本地缺口</span></p>
+        <a class="sol-link" href="#cap-detail" data-cap-jump="industry">产业链全景<span aria-hidden="true"> →</span></a>
+      </li>
+      <li class="sol-card">
+        <p class="sol-pain"><b>看不准</b><span>路线多，投入拿不准</span></p>
+        <p class="sol-fix"><b>看准机会</b><span>比较技术成熟度，排出优先方向</span></p>
+        <a class="sol-link" href="#cap-detail" data-cap-jump="technology">技术路线图<span aria-hidden="true"> →</span></a>
+      </li>
+      <li class="sol-card">
+        <p class="sol-pain"><b>看不透</b><span>企业底细摸不透</span></p>
+        <p class="sol-fix"><b>看透对手</b><span>汇总产品、融资与人才，逐家核实</span></p>
+        <a class="sol-link" href="#cap-detail" data-cap-jump="enterprise">候选企业筛查<span aria-hidden="true"> →</span></a>
+      </li>
+      <li class="sol-card">
+        <p class="sol-pain"><b>来不及防</b><span>变化快，反应总慢一步</span></p>
+        <p class="sol-fix"><b>看见风险</b><span>跟踪政策与技术信号，提前预警</span></p>
+        <a class="sol-link" href="#cap-detail" data-cap-jump="policy">政策条件匹配<span aria-hidden="true"> →</span></a>
+      </li>
+    </ol>
   </div>
 </section>
 
+<section id="capabilities" class="chapter" aria-labelledby="caps-title">
+  <div class="story-bg story-bg--caps" aria-hidden="true"><i class="so edge-l stack"><svg viewBox="0 0 150 124" focusable="false"><rect x="6" y="44" width="92" height="74" rx="10" fill="rgba(255,255,255,.82)" stroke="#d6e2fa"/><circle cx="22" cy="60" r="5" fill="#22c3d2"/><rect x="34" y="57.5" width="46" height="5" rx="2.5" fill="#d9e4fb"/><rect x="20" y="78" width="64" height="5" rx="2.5" fill="#d9e4fb"/><rect x="20" y="90" width="50" height="5" rx="2.5" fill="#d9e4fb"/><rect x="28" y="24" width="92" height="74" rx="10" fill="rgba(255,255,255,.82)" stroke="#d6e2fa"/><circle cx="44" cy="40" r="5" fill="#7c5cff"/><rect x="56" y="37.5" width="46" height="5" rx="2.5" fill="#d9e4fb"/><rect x="42" y="58" width="64" height="5" rx="2.5" fill="#d9e4fb"/><rect x="42" y="70" width="50" height="5" rx="2.5" fill="#d9e4fb"/><rect x="50" y="4" width="92" height="74" rx="10" fill="rgba(255,255,255,.82)" stroke="#d6e2fa"/><circle cx="66" cy="20" r="5" fill="#5b8fff"/><rect x="78" y="17.5" width="46" height="5" rx="2.5" fill="#d9e4fb"/><rect x="64" y="38" width="64" height="5" rx="2.5" fill="#d9e4fb"/><rect x="64" y="50" width="50" height="5" rx="2.5" fill="#d9e4fb"/></svg></i></div>
+  <div class="wrap">
+    <header class="section-heading" data-reveal>
+      <div><h2 id="caps-title"><span class="ph">专业研判 <em>Agent</em>，</span><span class="ph">覆盖科创全链路</span></h2></div>
+      <p class="section-sub">不只是一个聊天框</p>
+      
+    </header>
+<div id="agents" class="cap-agents gkx-ag-architecture" role="group" data-reveal aria-label="成果、Agent 与支撑能力的对应关系">
+      <div class="gkx-ag-labels" aria-hidden="true"><span>研判成果</span><span>Agent</span><span>支撑能力</span></div>
+      <div class="gkx-ag-tracks" role="group" aria-label="选择研判成果">
+        <div class="gkx-ag-track is-selected" data-agent-track="industry">
+          <button class="gkx-ag-output" type="button" aria-pressed="true" data-agent="industry">
+            <span class="gkx-ag-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="14.5" width="5" height="5" rx="1"/><rect x="9.5" y="4.5" width="5" height="5" rx="1"/><rect x="16.5" y="14.5" width="5" height="5" rx="1"/><path d="M6.5 14.5 10.4 9.5m3.2 0 3.9 5"/></svg></span>
+            <span><strong>产业招引清单</strong><small>按产业环节筛选企业</small></span>
+          </button>
+          <span class="gkx-ag-connector" aria-hidden="true"></span>
+          <div class="gkx-ag-engine">产业专题研判 Agent</div>
+          <span class="gkx-ag-connector" aria-hidden="true"></span>
+          <ul class="gkx-ag-skills" aria-label="产业专题研判 Skill"></ul>
+        </div>
+        <div class="gkx-ag-track" data-agent-track="monitoring">
+          <button class="gkx-ag-output" type="button" aria-pressed="false" data-agent="monitoring">
+            <span class="gkx-ag-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 4.5v15h17m-14-5 4-4 3 2 5.5-6"/></svg></span>
+            <span><strong>科技动态摘要</strong><small>跟踪样机验证和产业试点</small></span>
+          </button>
+          <span class="gkx-ag-connector" aria-hidden="true"></span>
+          <div class="gkx-ag-engine">科技态势监测 Agent</div>
+          <span class="gkx-ag-connector" aria-hidden="true"></span>
+          <ul class="gkx-ag-skills" aria-label="科技态势监测 Skill"></ul>
+        </div>
+        <div class="gkx-ag-track" data-agent-track="reporting">
+          <button class="gkx-ag-output" type="button" aria-pressed="false" data-agent="reporting">
+            <span class="gkx-ag-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v11.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z"/><path d="M14.5 3.5V8H19M8.5 12h7m-7 4h5"/></svg></span>
+            <span><strong>战略研判报告</strong><small>结论、建议和引用</small></span>
+          </button>
+          <span class="gkx-ag-connector" aria-hidden="true"></span>
+          <div class="gkx-ag-engine">战略报告生成 Agent</div>
+          <span class="gkx-ag-connector" aria-hidden="true"></span>
+          <ul class="gkx-ag-skills" aria-label="战略报告生成 Skill"></ul>
+        </div>
+      </div>
+      <div class="gkx-ag-result" aria-live="polite">
+        <span class="ag-pointer" aria-hidden="true"><i></i></span>
+        <span class="gkx-ag-result-caption">产业招引清单</span>
+        <div><strong id="gkx-ag-result-title">优先调研执行器和传感环节</strong><p id="gkx-ag-result-text">根据本地配套、企业验证情况和可匹配政策，列出首批走访对象。</p></div>
+      </div>
+    </div>
+        <div class="gkx-cap-layout" id="cap-detail" data-reveal>
+      <div class="cap-tabrail"><h3 class="cap-detail-title">能力详情</h3><div class="gkx-cap-tabs" role="tablist" aria-label="八类研判能力" aria-orientation="vertical">
+        <i class="gkx-cap-indicator" aria-hidden="true"></i>
+        <button type="button" id="gkx-cap-trend" role="tab" aria-selected="false" tabindex="-1" aria-controls="gkx-cap-panel" data-capability="trend"><span class="cap-no" aria-hidden="true">01</span><span class="cap-label">科技态势</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
+        <button type="button" id="gkx-cap-technology" role="tab" aria-selected="false" aria-controls="gkx-cap-panel" tabindex="-1" data-capability="technology"><span class="cap-no" aria-hidden="true">02</span><span class="cap-label">技术战略</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
+        <button type="button" id="gkx-cap-industry" role="tab" aria-selected="true" aria-controls="gkx-cap-panel" data-capability="industry"><span class="cap-no" aria-hidden="true">03</span><span class="cap-label">产业生态</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
+        <button type="button" id="gkx-cap-enterprise" role="tab" aria-selected="false" aria-controls="gkx-cap-panel" tabindex="-1" data-capability="enterprise"><span class="cap-no" aria-hidden="true">04</span><span class="cap-label">企业服务</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
+        <button type="button" id="gkx-cap-talent" role="tab" aria-selected="false" aria-controls="gkx-cap-panel" tabindex="-1" data-capability="talent"><span class="cap-no" aria-hidden="true">05</span><span class="cap-label">人才发展</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
+        <button type="button" id="gkx-cap-research" role="tab" aria-selected="false" aria-controls="gkx-cap-panel" tabindex="-1" data-capability="research"><span class="cap-no" aria-hidden="true">06</span><span class="cap-label">科研布局</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
+        <button type="button" id="gkx-cap-policy" role="tab" aria-selected="false" aria-controls="gkx-cap-panel" tabindex="-1" data-capability="policy"><span class="cap-no" aria-hidden="true">07</span><span class="cap-label">政策服务</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
+        <button type="button" id="gkx-cap-report" role="tab" aria-selected="false" aria-controls="gkx-cap-panel" tabindex="-1" data-capability="report"><span class="cap-no" aria-hidden="true">08</span><span class="cap-label">报告输出</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
+      </div>
+      </div>
+      <article class="gkx-cap-panel" id="gkx-cap-panel" role="tabpanel" aria-labelledby="gkx-cap-industry" tabindex="0">
+        <span class="cap-arrival" aria-hidden="true"></span>
+        <div class="gkx-cap-panel-header">
+          <div>
+            <h3 id="gkx-cap-title">产业链全景</h3>
+            <p id="gkx-cap-summary">看上下游分工，找出本地可能缺少的配套环节。</p>
+          </div>
+        </div>
+        <figure class="gkx-cap-figure">
+          <div class="gkx-cap-visual" id="gkx-cap-visual"></div>
+          
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
 
 <section id="evidence" class="chapter" data-citation="1" aria-labelledby="ev-title">
   <div class="story-bg story-bg--evidence" aria-hidden="true"><i class="so edge-l source"><svg viewBox="0 0 120 152" focusable="false"><defs><linearGradient id="sb-p4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fbf7ee"/></linearGradient></defs><path d="M12 6h70l26 26v106a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z" fill="url(#sb-p4)" stroke="#e3e8f4"/><path d="M82 6v18a8 8 0 0 0 8 8h18" fill="#f0f3fb" stroke="#e3e8f4"/><rect x="18" y="26" width="46" height="5" rx="2.5" fill="#dfe5f3"/><rect x="18" y="44" width="76" height="5" rx="2.5" fill="#e4e9f5"/><rect x="18" y="56" width="66" height="5" rx="2.5" fill="#e4e9f5"/><rect x="15" y="66" width="80" height="12" rx="4" fill="#fde8b4"/><rect x="18" y="69.5" width="70" height="5" rx="2.5" fill="#efbf55"/><rect x="18" y="88" width="72" height="5" rx="2.5" fill="#e4e9f5"/><rect x="18" y="100" width="58" height="5" rx="2.5" fill="#e4e9f5"/><rect x="18" y="112" width="68" height="5" rx="2.5" fill="#e4e9f5"/><text x="92" y="138" font-family="ui-monospace,monospace" font-size="10" fill="#b2bacb">P.2</text></svg></i></div>
   <div class="wrap">
     <header class="section-heading ev-heading" data-reveal>
-      <p class="story-lead">报告里的每个判断，都<em>标着它的来处</em></p>
       <div>
         
-        <h2 id="ev-title">每条结论，都能回到原文</h2>
+        <h2 id="ev-title"><span class="ph">研判背后，</span><span class="ph">是 <em>20+ 类</em>权威数据源</span></h2>
       </div>
+      <p class="section-sub">不靠搜索与爬取，每项研判有据可查</p>
       
     </header>
+
+    <div class="ev-sources" role="group" aria-label="数据源分层" data-reveal>
+      <ol class="ev-strata">
+        <li><p class="ev-stratum"><b><em>L1</em>官方权威</b></p><ul><li>政策法规</li><li>统计年鉴</li><li>标准规范</li><li>科技项目</li><li>招投标</li><li>园区载体</li></ul></li>
+        <li><p class="ev-stratum"><b><em>L2</em>专业数据库</b></p><ul><li>论文</li><li>期刊</li><li>顶会</li><li>专利</li><li>企业工商</li><li>投融资</li><li>基金</li><li>人才</li><li>产品</li><li>产业链</li></ul></li>
+        <li><p class="ev-stratum"><b><em>L3</em>一手调研</b></p><ul><li>调研纪要</li><li>客户访谈</li><li>专家意见</li><li>行业研报</li><li>评测数据</li><li>历史研判</li></ul></li>
+      </ol>
+      <p class="ev-sources-note">以一条结论为例，看它如何回到原文</p>
+    </div>
 
     <div class="ev-workbench">
       <article class="ev-report" aria-labelledby="ev-question" data-reveal style="--i:0">
@@ -2292,7 +2409,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
 </div>
         <div class="ev-conclusion">
           <span>结论</span>
-          <p><mark class="ev-claim" data-claim="3">优先对接</mark><button type="button" class="cite cite-inline" data-ev-ref="3" aria-pressed="false" aria-controls="ev-trace ev-provenance" aria-label="引用 3：事实推断">3</button>拥有<mark class="ev-claim" data-claim="1 2">量产验证能力</mark><button type="button" class="cite cite-inline" data-ev-ref="1" aria-pressed="true" aria-controls="ev-trace ev-provenance" aria-label="引用 1：事实引用">1</button><button type="button" class="cite cite-inline" data-ev-ref="2" aria-pressed="false" aria-controls="ev-trace ev-provenance" aria-label="引用 2：指标引用">2</button>的核心零部件企业。</p>
+          <p><mark class="ev-claim" data-claim="3">优先对接</mark><button type="button" class="cite cite-inline" data-ev-ref="3" aria-pressed="false" aria-controls="ev-trace ev-provenance" aria-label="引用 3：事实推断">3</button>有<mark class="ev-claim" data-claim="1 2">量产验证</mark><button type="button" class="cite cite-inline" data-ev-ref="1" aria-pressed="true" aria-controls="ev-trace ev-provenance" aria-label="引用 1：事实引用">1</button><button type="button" class="cite cite-inline" data-ev-ref="2" aria-pressed="false" aria-controls="ev-trace ev-provenance" aria-label="引用 2：指标引用">2</button>的核心零部件企业。</p>
         </div>
         <div class="ev-citations" role="group" aria-label="查看结论的依据">
           <button type="button" data-ev-ref="1" aria-pressed="true" aria-controls="ev-trace ev-provenance"><span class="cite">1</span><span class="ev-cite-text"><b>事实引用</b><small>调研纪要原文</small></span></button>
@@ -2361,25 +2478,83 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
       </div>
     </div>
 
-    <!-- Replaces <details class="ev-data">. The second <ul> is a visual duplicate for the loop. -->
-    <div class="ev-sources" aria-labelledby="ev-sources-title" data-reveal>
-      <p class="ev-sources-title" id="ev-sources-title"><b>16</b> 类数据来源</p>
-      <div class="ev-ticker" role="group" tabindex="0" aria-labelledby="ev-sources-title">
-        <div class="ev-ticker-track">
-          <ul><li>论文</li><li>专利</li><li>资讯</li><li>期刊</li><li>顶会</li><li>政策</li><li>企业</li><li>项目</li><li>人才</li><li>标准</li><li>基金</li><li>投融资</li><li>招投标</li><li>园区</li><li>产品</li><li>产业链</li></ul>
-          <ul aria-hidden="true"><li>论文</li><li>专利</li><li>资讯</li><li>期刊</li><li>顶会</li><li>政策</li><li>企业</li><li>项目</li><li>人才</li><li>标准</li><li>基金</li><li>投融资</li><li>招投标</li><li>园区</li><li>产品</li><li>产业链</li></ul>
+  </div>
+</section>
+
+<section id="comparison" class="chapter">
+  <div class="story-bg story-bg--compare" aria-hidden="true"><i class="so edge-r book"><svg viewBox="0 0 130 112" focusable="false"><defs><linearGradient id="sb-p3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eeff"/></linearGradient><linearGradient id="sb-sp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fbcf6"/><stop offset="1" stop-color="#c9daf9"/></linearGradient></defs><rect x="10" y="8" width="106" height="94" rx="10" fill="url(#sb-p3)" stroke="#d6e2fa"/><path d="M10 18a10 10 0 0 1 10-10h6v94h-6a10 10 0 0 1-10-10z" fill="url(#sb-sp)"/><rect x="38" y="22" width="58" height="7" rx="3.5" fill="#7fa6f3"/><rect x="38" y="36" width="40" height="5" rx="2.5" fill="#d6e2fb"/><rect x="40" y="72" width="10" height="18" rx="2.5" fill="#bcd0f8"/><rect x="55" y="63" width="10" height="27" rx="2.5" fill="#9dbaf5"/><rect x="70" y="54" width="10" height="36" rx="2.5" fill="#7aa0f2"/><rect x="85" y="45" width="10" height="45" rx="2.5" fill="#5b88ef"/></svg></i></div>
+  <div class="wrap">
+    <header class="section-heading" data-reveal>
+      <div><h2><span class="ph">不是通用 AI，</span><span class="ph">而是你的<em>科创战略谋士</em></span></h2></div>
+      <p class="section-sub">通用 AI 给回答，信息平台给资料，谋士给判断</p>
+      
+    </header>
+    <div class="compare-board" data-reveal style="--i:1">
+  <div class="compare-toolbar">
+    <div class="case-switch" data-case-switch data-source="compare">
+      <button type="button" class="case-switch-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="切换研判问题">
+        <svg class="hq-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <strong data-case-question>具身智能产业，该优先招引哪类企业？</strong>
+        <svg class="ui-icon case-chevron" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+      </button>
+      <ul class="case-switch-menu" role="listbox" aria-label="研判问题" hidden>
+        <li role="option" tabindex="-1" data-case="government" aria-selected="true">具身智能产业，该优先招引哪类企业？</li>
+        <li role="option" tabindex="-1" data-case="institute" aria-selected="false">科研院所该优先布局具身智能哪些方向？</li>
+        <li role="option" tabindex="-1" data-case="enterprise" aria-selected="false">科技企业该如何分阶段投入具身智能？</li>
+      </ul>
+    </div>
+    <div class="gkx-compare-controls" role="group" aria-label="选择对比维度">
+      <i class="compare-thumb" aria-hidden="true"></i>
+      <button type="button" aria-pressed="true" data-dimension="output">结论形式</button>
+      <button type="button" aria-pressed="false" data-dimension="source">依据来源</button>
+      <button type="button" aria-pressed="false" data-dimension="trace">可追溯性</button>
+      <button type="button" aria-pressed="false" data-dimension="depth">研判深度</button>
+        <button type="button" aria-pressed="false" data-dimension="use">适用场景</button>
+    </div>
+  </div>
+  <div class="gkx-outputs" data-active-dimension="output">
+      <div class="compare-rowlabels" aria-hidden="true"><span></span><span></span><div class="rl-rows"><span data-row="output">结论形式</span><span data-row="source">依据来源</span><span data-row="trace">可追溯性</span><span data-row="depth">研判深度</span><span data-row="use">适用场景</span></div></div>
+      <article class="gkx-output gkx-output-chat">
+        <div class="compare-colhead"><h3>通用 AI</h3></div><div class="gkx-output-meta"><span class="gkx-depth" data-level="1" aria-hidden="true"><i></i><i></i><i></i></span><span>对话答复</span></div>
+        <div class="gkx-output-paper">
+          <div class="gkx-chat-answer gkx-focus" data-detail="output"><span data-cf="chat.output">按核心零部件、整机和应用场景找候选企业。</span></div>
+          <p class="gkx-focus gkx-source-line" data-detail="source"><b>来源</b> <span data-cf="chat.source">对话里的产业背景</span></p>
+          <p class="gkx-focus gkx-source-line" data-detail="trace"><b>追溯</b> <span data-cf="chat.trace">回看前文</span></p>
+          <p class="gkx-focus gkx-source-line" data-detail="depth"><b>深度</b> <span data-cf="chat.depth">初筛方向</span></p>
+<p class="gkx-focus gkx-source-line" data-detail="use"><b>适用</b> <span data-cf="chat.use">初步了解方向</span></p>
         </div>
-      </div>
+      </article>
+      <article class="gkx-output gkx-output-files">
+        <div class="compare-colhead"><h3>信息平台</h3></div><div class="gkx-output-meta"><span class="gkx-depth" data-level="2" aria-hidden="true"><i></i><i></i><i></i></span><span>资料摘要</span></div>
+        <div class="gkx-output-paper">
+          <div class="gkx-file-top gkx-focus" data-detail="output"><i></i><span><b data-cf="files.title">候选企业资料</b><small data-cf="files.sub">企业概况与产业布局</small></span></div>
+          <p class="gkx-focus gkx-source-line" data-detail="source"><b>来源</b> <span data-cf="files.source">企业资料、产业目录</span></p>
+          <p class="gkx-focus gkx-source-line" data-detail="trace"><b>追溯</b> <span data-cf="files.trace">查资料原条目</span></p>
+          <p class="gkx-focus gkx-source-line" data-detail="depth"><b>深度</b> <span data-cf="files.depth">按条件整理资料</span></p>
+<p class="gkx-focus gkx-source-line" data-detail="use"><b>适用</b> <span data-cf="files.use">招商资料查阅</span></p>
+        </div>
+      </article>
+      <article class="gkx-output gkx-output-report">
+        <div class="compare-colhead"><h3>AI 战略咨询平台</h3></div><div class="gkx-output-meta"><span class="gkx-depth" data-level="3" aria-hidden="true"><i></i><i></i><i></i></span><span>研判报告与证据包</span></div>
+        <div class="gkx-output-paper">
+          <div class="gkx-report-top gkx-focus" data-detail="output"><span>研判结论</span><b data-cf="report.output">优先对接有量产验证的核心零部件企业。</b></div>
+          <p class="gkx-focus gkx-source-line" data-detail="source"><b>来源</b> <span data-cf="report.source">产业、政策和企业材料</span></p>
+          <p class="gkx-focus gkx-source-line" data-detail="trace"><b>追溯</b> <a href="#evidence" data-hero-evidence="1">查看引用 <span class="cite">1</span><span class="cite">2</span><span class="cite">3</span></a></p>
+          <p class="gkx-focus gkx-source-line" data-detail="depth"><b>深度</b> <span data-cf="report.depth">核对验证能力，安排对接顺序</span></p>
+<p class="gkx-focus gkx-source-line" data-detail="use"><b>适用</b> <span data-cf="report.use">招引上会材料</span></p>
+        </div>
+      </article>
+    </div>
     </div>
   </div>
 </section>
 
 <section id="scenarios" class="chapter">
-  <div class="story-bg story-bg--scenes" aria-hidden="true"><i class="so edge-r agenda"><svg viewBox="0 0 120 152" focusable="false"><defs><linearGradient id="sb-p5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eeff"/></linearGradient></defs><rect x="4" y="6" width="112" height="140" rx="10" fill="url(#sb-p5)" stroke="#d6e2fa"/><path d="M4 16a10 10 0 0 1 10-10h92a10 10 0 0 1 10 10v12H4z" fill="#e3f6f7"/><rect x="16" y="13" width="44" height="6" rx="3.0" fill="#8fd5da"/><rect x="16" y="42" width="12" height="12" rx="3.5" fill="#d7f3f4" stroke="#5cc6cf"/><path d="M19 48.5l2.5 2.6 4.5-5" stroke="#28a9b5" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="45.5" width="52" height="5" rx="2.5" fill="#d3eef0"/><rect x="16" y="62" width="12" height="12" rx="3.5" fill="#d7f3f4" stroke="#5cc6cf"/><path d="M19 68.5l2.5 2.6 4.5-5" stroke="#28a9b5" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="65.5" width="52" height="5" rx="2.5" fill="#d3eef0"/><rect x="16" y="82" width="12" height="12" rx="3.5" fill="#d7f3f4" stroke="#5cc6cf"/><path d="M19 88.5l2.5 2.6 4.5-5" stroke="#28a9b5" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="85.5" width="52" height="5" rx="2.5" fill="#d3eef0"/><rect x="16" y="102" width="12" height="12" rx="3.5" fill="#ffffff" stroke="#d6e2fa"/><rect x="36" y="105.5" width="44" height="5" rx="2.5" fill="#e1e8f8"/><rect x="16" y="122" width="12" height="12" rx="3.5" fill="#ffffff" stroke="#d6e2fa"/><rect x="36" y="125.5" width="44" height="5" rx="2.5" fill="#e1e8f8"/></svg></i></div>
+  <div class="story-bg story-bg--scenes" aria-hidden="true"><i class="so edge-r agenda"><svg viewBox="0 0 120 152" focusable="false"><defs><linearGradient id="sb-p5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eeff"/></linearGradient></defs><rect x="4" y="6" width="112" height="140" rx="10" fill="url(#sb-p5)" stroke="#d6e2fa"/><path d="M4 16a10 10 0 0 1 10-10h92a10 10 0 0 1 10 10v12H4z" fill="#e9eeff"/><rect x="16" y="13" width="44" height="6" rx="3.0" fill="#a9b8f5"/><rect x="16" y="42" width="12" height="12" rx="3.5" fill="#e6ebff" stroke="#8ea2f2"/><path d="M19 48.5l2.5 2.6 4.5-5" stroke="#4f63e6" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="45.5" width="52" height="5" rx="2.5" fill="#dbe2fb"/><rect x="16" y="62" width="12" height="12" rx="3.5" fill="#e6ebff" stroke="#8ea2f2"/><path d="M19 68.5l2.5 2.6 4.5-5" stroke="#4f63e6" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="65.5" width="52" height="5" rx="2.5" fill="#dbe2fb"/><rect x="16" y="82" width="12" height="12" rx="3.5" fill="#e6ebff" stroke="#8ea2f2"/><path d="M19 88.5l2.5 2.6 4.5-5" stroke="#4f63e6" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="85.5" width="52" height="5" rx="2.5" fill="#dbe2fb"/><rect x="16" y="102" width="12" height="12" rx="3.5" fill="#ffffff" stroke="#d6e2fa"/><rect x="36" y="105.5" width="44" height="5" rx="2.5" fill="#e1e8f8"/><rect x="16" y="122" width="12" height="12" rx="3.5" fill="#ffffff" stroke="#d6e2fa"/><rect x="36" y="125.5" width="44" height="5" rx="2.5" fill="#e1e8f8"/></svg></i></div>
   <div class="wrap">
     <header class="section-heading" data-reveal>
-      <p class="story-lead">带着这份报告，走进<em>真实的决策流程</em></p>
-      <div><h2>三类决策场景</h2></div>
+      <div><h2>找到你的<em>真实研判场景</em></h2></div>
+      <p class="section-sub">选一个角色，走一遍完整研判</p>
       
     </header>
 
@@ -2429,91 +2604,12 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   </div>
 </section>
 
-<section id="capabilities" class="chapter" aria-labelledby="caps-title">
-  <div class="story-bg story-bg--caps" aria-hidden="true"><i class="so edge-l stack"><svg viewBox="0 0 150 124" focusable="false"><rect x="6" y="44" width="92" height="74" rx="10" fill="rgba(255,255,255,.82)" stroke="#d6e2fa"/><circle cx="22" cy="60" r="5" fill="#22c3d2"/><rect x="34" y="57.5" width="46" height="5" rx="2.5" fill="#d9e4fb"/><rect x="20" y="78" width="64" height="5" rx="2.5" fill="#d9e4fb"/><rect x="20" y="90" width="50" height="5" rx="2.5" fill="#d9e4fb"/><rect x="28" y="24" width="92" height="74" rx="10" fill="rgba(255,255,255,.82)" stroke="#d6e2fa"/><circle cx="44" cy="40" r="5" fill="#7c5cff"/><rect x="56" y="37.5" width="46" height="5" rx="2.5" fill="#d9e4fb"/><rect x="42" y="58" width="64" height="5" rx="2.5" fill="#d9e4fb"/><rect x="42" y="70" width="50" height="5" rx="2.5" fill="#d9e4fb"/><rect x="50" y="4" width="92" height="74" rx="10" fill="rgba(255,255,255,.82)" stroke="#d6e2fa"/><circle cx="66" cy="20" r="5" fill="#5b8fff"/><rect x="78" y="17.5" width="46" height="5" rx="2.5" fill="#d9e4fb"/><rect x="64" y="38" width="64" height="5" rx="2.5" fill="#d9e4fb"/><rect x="64" y="50" width="50" height="5" rx="2.5" fill="#d9e4fb"/></svg></i></div>
-  <div class="wrap">
-    <header class="section-heading" data-reveal>
-      <p class="story-lead">在看不见的地方，<em>3 个 Agent</em> 分工协作</p>
-      <div><h2 id="caps-title"><span class="ph">8 项能力，</span><span class="ph">由 3 个 Agent 组合调用</span></h2></div>
-      
-    </header>
-<div id="agents" class="cap-agents gkx-ag-architecture" role="group" data-reveal aria-label="成果、Agent 与支撑能力的对应关系">
-      <div class="gkx-ag-labels" aria-hidden="true"><span>研判成果</span><span>Agent</span><span>支撑能力</span></div>
-      <div class="gkx-ag-tracks" role="group" aria-label="选择研判成果">
-        <div class="gkx-ag-track is-selected" data-agent-track="industry">
-          <button class="gkx-ag-output" type="button" aria-pressed="true" data-agent="industry">
-            <span class="gkx-ag-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="14.5" width="5" height="5" rx="1"/><rect x="9.5" y="4.5" width="5" height="5" rx="1"/><rect x="16.5" y="14.5" width="5" height="5" rx="1"/><path d="M6.5 14.5 10.4 9.5m3.2 0 3.9 5"/></svg></span>
-            <span><strong>产业招引清单</strong><small>按产业环节筛选企业</small></span>
-          </button>
-          <span class="gkx-ag-connector" aria-hidden="true"></span>
-          <div class="gkx-ag-engine">产业专题研判 Agent</div>
-          <span class="gkx-ag-connector" aria-hidden="true"></span>
-          <ul class="gkx-ag-skills" aria-label="产业专题研判 Skill"></ul>
-        </div>
-        <div class="gkx-ag-track" data-agent-track="monitoring">
-          <button class="gkx-ag-output" type="button" aria-pressed="false" data-agent="monitoring">
-            <span class="gkx-ag-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 4.5v15h17m-14-5 4-4 3 2 5.5-6"/></svg></span>
-            <span><strong>科技动态摘要</strong><small>跟踪样机验证和产业试点</small></span>
-          </button>
-          <span class="gkx-ag-connector" aria-hidden="true"></span>
-          <div class="gkx-ag-engine">科技态势监测 Agent</div>
-          <span class="gkx-ag-connector" aria-hidden="true"></span>
-          <ul class="gkx-ag-skills" aria-label="科技态势监测 Skill"></ul>
-        </div>
-        <div class="gkx-ag-track" data-agent-track="reporting">
-          <button class="gkx-ag-output" type="button" aria-pressed="false" data-agent="reporting">
-            <span class="gkx-ag-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v11.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z"/><path d="M14.5 3.5V8H19M8.5 12h7m-7 4h5"/></svg></span>
-            <span><strong>战略研判报告</strong><small>结论、建议和引用</small></span>
-          </button>
-          <span class="gkx-ag-connector" aria-hidden="true"></span>
-          <div class="gkx-ag-engine">战略报告生成 Agent</div>
-          <span class="gkx-ag-connector" aria-hidden="true"></span>
-          <ul class="gkx-ag-skills" aria-label="战略报告生成 Skill"></ul>
-        </div>
-      </div>
-      <div class="gkx-ag-result" aria-live="polite">
-        <span class="ag-pointer" aria-hidden="true"><i></i></span>
-        <span class="gkx-ag-result-caption">产业招引清单</span>
-        <div><strong id="gkx-ag-result-title">优先调研执行器和传感环节</strong><p id="gkx-ag-result-text">根据本地配套、企业验证情况和可匹配政策，列出首批走访对象。</p></div>
-      </div>
-    </div>
-        <div class="gkx-cap-layout" data-reveal>
-      <div class="cap-tabrail"><h3 class="cap-detail-title">能力详情</h3><div class="gkx-cap-tabs" role="tablist" aria-label="八类研判能力" aria-orientation="vertical">
-        <i class="gkx-cap-indicator" aria-hidden="true"></i>
-        <button type="button" id="gkx-cap-trend" role="tab" aria-selected="false" tabindex="-1" aria-controls="gkx-cap-panel" data-capability="trend"><span class="cap-no" aria-hidden="true">01</span><span class="cap-label">科技态势</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
-        <button type="button" id="gkx-cap-technology" role="tab" aria-selected="false" aria-controls="gkx-cap-panel" tabindex="-1" data-capability="technology"><span class="cap-no" aria-hidden="true">02</span><span class="cap-label">技术战略</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
-        <button type="button" id="gkx-cap-industry" role="tab" aria-selected="true" aria-controls="gkx-cap-panel" data-capability="industry"><span class="cap-no" aria-hidden="true">03</span><span class="cap-label">产业生态</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
-        <button type="button" id="gkx-cap-enterprise" role="tab" aria-selected="false" aria-controls="gkx-cap-panel" tabindex="-1" data-capability="enterprise"><span class="cap-no" aria-hidden="true">04</span><span class="cap-label">企业服务</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
-        <button type="button" id="gkx-cap-talent" role="tab" aria-selected="false" aria-controls="gkx-cap-panel" tabindex="-1" data-capability="talent"><span class="cap-no" aria-hidden="true">05</span><span class="cap-label">人才发展</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
-        <button type="button" id="gkx-cap-research" role="tab" aria-selected="false" aria-controls="gkx-cap-panel" tabindex="-1" data-capability="research"><span class="cap-no" aria-hidden="true">06</span><span class="cap-label">科研布局</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
-        <button type="button" id="gkx-cap-policy" role="tab" aria-selected="false" aria-controls="gkx-cap-panel" tabindex="-1" data-capability="policy"><span class="cap-no" aria-hidden="true">07</span><span class="cap-label">政策服务</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
-        <button type="button" id="gkx-cap-report" role="tab" aria-selected="false" aria-controls="gkx-cap-panel" tabindex="-1" data-capability="report"><span class="cap-no" aria-hidden="true">08</span><span class="cap-label">报告输出</span><span class="cap-used" hidden><span class="sr-only">已被当前 Agent 调用</span></span></button>
-      </div>
-      </div>
-      <article class="gkx-cap-panel" id="gkx-cap-panel" role="tabpanel" aria-labelledby="gkx-cap-industry" tabindex="0">
-        <span class="cap-arrival" aria-hidden="true"></span>
-        <div class="gkx-cap-panel-header">
-          <div>
-            <h3 id="gkx-cap-title">产业链全景</h3>
-            <p id="gkx-cap-summary">看上下游分工，找出本地可能缺少的配套环节。</p>
-          </div>
-        </div>
-        <figure class="gkx-cap-figure">
-          <div class="gkx-cap-visual" id="gkx-cap-visual"></div>
-          
-        </figure>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section class="trial chapter" id="trial" aria-labelledby="trial-title">
-  <div class="story-bg story-bg--trial" aria-hidden="true"><i class="so  blank-l"><svg viewBox="0 0 220 280" focusable="false"><defs><linearGradient id="sb-b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eeff"/></linearGradient><linearGradient id="sb-c1" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e4fa"/></linearGradient></defs><path d="M14 4h192a10 10 0 0 1 10 10v214l-48 48H14a10 10 0 0 1-10-10V14A10 10 0 0 1 14 4z" fill="url(#sb-b1)" stroke="#d6e2fa"/><path d="M216 228l-48 48v-38a10 10 0 0 1 10-10z" fill="url(#sb-c1)"/><rect x="26" y="30" width="90" height="7" rx="3.5" fill="#dbe5fb"/><rect x="26" y="48" width="140" height="5" rx="2.5" fill="#e8eefc"/><rect x="26" y="62" width="120" height="5" rx="2.5" fill="#e8eefc"/></svg></i><i class="so  blank-r"><svg viewBox="0 0 220 280" focusable="false"><defs><linearGradient id="sb-b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eeff"/></linearGradient><linearGradient id="sb-c2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e4fa"/></linearGradient></defs><path d="M14 4h192a10 10 0 0 1 10 10v214l-48 48H14a10 10 0 0 1-10-10V14A10 10 0 0 1 14 4z" fill="url(#sb-b2)" stroke="#d6e2fa"/><path d="M216 228l-48 48v-38a10 10 0 0 1 10-10z" fill="url(#sb-c2)"/><rect x="26" y="30" width="90" height="7" rx="3.5" fill="#dbe5fb"/><rect x="26" y="48" width="140" height="5" rx="2.5" fill="#e8eefc"/><rect x="26" y="62" width="120" height="5" rx="2.5" fill="#e8eefc"/></svg></i></div>
+  <div class="story-bg story-bg--trial" aria-hidden="true"></div>
   <div class="wrap dawn-trial">
     <header class="section-heading dawn-trial-heading" data-reveal>
-      <p class="story-lead">现在，<em>轮到你的问题</em></p>
       <div>
-        <h2 id="trial-title"><span class="ph">你想研判</span><span class="ph">什么问题？</span></h2></div>
+        <h2 id="trial-title"><span class="ph">带一个<em>真实问题</em>，</span><span class="ph">看它如何回答</span></h2></div>
     </header>
     <div class="dt-workspace" data-reveal style="--i:1">
       <form class="trial-form" id="trial-form">
@@ -2785,79 +2881,51 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
     pauseOffscreen, connect, drawPath, pulseAlong, parallax,
   };
 })();
+// Story rail: the seven steps on the right; it appears once the hero is behind, and marks the step in view.
 (() => {
-  const { moveIndicator } = window.Motion;
-  const header = document.querySelector('.topbar');
-  const nav = header.querySelector('.top-nav');
-  const indicator = nav.querySelector('.top-nav-indicator');
-  const links = [...nav.querySelectorAll('a')];
-  const sections = links.map((a) => document.querySelector(a.hash)).filter(Boolean);
-  const cta = header.querySelector('.header-cta');
-  let current = null;
-  let locked = false;
+  const rail = document.querySelector('.story-rail');
+  if (!rail) return;
+  const links = [...rail.querySelectorAll('a')];
+  const show = () => rail.classList.toggle('is-on', window.scrollY > window.innerHeight * 0.35);
+  addEventListener('scroll', show, { passive: true });
+  show();
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    links.forEach((a) => (a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach((a) => { const sec = document.querySelector(a.hash); if (sec) io.observe(sec); });
+})();
 
-  function setCurrent(id) {
-    if (id === current) return;
-    current = id;
-    for (const a of links) {
-      if (a.hash === '#' + id) {
-        a.setAttribute('aria-current', 'location');
-        moveIndicator(indicator, a, 'x');
-        if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: Motion.motionOK() ? 'smooth' : 'instant' });
-      } else a.removeAttribute('aria-current');
-    }
-  }
+// 解决什么 → 怎么工作: each answer opens the capability that delivers it.
+document.querySelectorAll('[data-cap-jump]').forEach((a) => a.addEventListener('click', () => {
+  document.querySelector(`#capabilities [role="tab"][data-capability="${a.dataset.capJump}"]`)?.click();
+}));
 
-  function spy() {
-    header.classList.toggle('is-scrolled', window.scrollY > 8);
-    if (locked) return;
-    const line = window.innerHeight * 0.38;
-    let id = sections[0].id;
-    for (const s of sections) { if (s.getBoundingClientRect().top > line) break; id = s.id; }
-    if (window.scrollY > 0 && Math.ceil(window.scrollY + innerHeight) >= document.documentElement.scrollHeight - 1) id = sections.at(-1).id;
-    setCurrent(id);
-  }
-
-  // Edge fades only on the side that actually has more links (mobile).
-  const syncEdges = () => {
-    nav.classList.toggle('fade-start', nav.scrollLeft > 4);
-    nav.classList.toggle('fade-end', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4);
+// Platform header: the module menu scrolls sideways; the arrow pages through it and back.
+(() => {
+  const nav = document.querySelector('.portal-nav');
+  if (!nav) return;
+  const menu = nav.querySelector('.portal-menu'), more = nav.querySelector('.portal-more');
+  const sync = () => {
+    const max = menu.scrollWidth - menu.clientWidth, atEnd = menu.scrollLeft >= max - 4;
+    nav.classList.toggle('fade-start', menu.scrollLeft > 4);
+    nav.classList.toggle('fade-end', !atEnd);
+    more.hidden = max <= 4;
+    more.classList.toggle('is-back', atEnd);
+    more.setAttribute('aria-label', atEnd ? '回到第一组模块' : '更多模块');
   };
-  nav.addEventListener('scroll', syncEdges, { passive: true });
-  window.addEventListener('resize', syncEdges);
-  syncEdges();
-
-  let frame = 0;
-  const onScroll = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; spy(); }); };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', () => { const a = nav.querySelector('[aria-current]'); moveIndicator(indicator, a, 'x'); onScroll(); });
-
-  // Click: indicator jumps now, scroll-spy waits for the scroll to finish.
-  let pendingNav;
-  links.forEach((a) => a.addEventListener('click', () => {
-    pendingNav?.abort();
-    pendingNav = new AbortController();
-    const { signal } = pendingNav;
-    setCurrent(a.hash.slice(1));
-    locked = true;
-    const release = () => { pendingNav.abort(); locked = false; spy(); };
-    if ('onscrollend' in document) document.addEventListener('scrollend', release, {once:true, signal});
-    const timer = setTimeout(release, 1000);
-    signal.addEventListener('abort', () => clearTimeout(timer), {once:true});
-  }));
-
-  // Header CTA appears when the hero's primary CTA is out of view.
-  const heroCta = document.querySelector('#overview .primary-action');
-  if (cta && heroCta) {
-    new IntersectionObserver(([e]) => {
-      const show = !e.isIntersecting && e.boundingClientRect.top < 0;
-      header.classList.toggle('show-cta', show);
-      cta.tabIndex = show ? 0 : -1;
-      if (show) cta.removeAttribute('aria-hidden'); else cta.setAttribute('aria-hidden', 'true');
-    }).observe(heroCta);
-  }
-
-  (document.fonts?.ready ?? Promise.resolve()).then(spy);
+  more.addEventListener('click', () => {
+    const max = menu.scrollWidth - menu.clientWidth;
+    const left = menu.scrollLeft >= max - 4 ? 0 : Math.min(max, menu.scrollLeft + menu.clientWidth * 0.7);
+    menu.scrollTo({ left, behavior: window.Motion.motionOK() ? 'smooth' : 'instant' });
+  });
+  menu.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  const cur = menu.querySelector('[aria-current]');   // on narrow screens, open with the current module in view
+  if (cur && cur.offsetLeft + cur.offsetWidth > menu.clientWidth) menu.scrollLeft = cur.offsetLeft - 16;
+  sync();
+  (document.fonts?.ready ?? Promise.resolve()).then(sync);
 })();
 (() => {
   const { motionOK, reducedQuery, pauseOffscreen, EASE_OUT } = window.Motion;
@@ -3216,7 +3284,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
     restoreTitle();
     introT0 = null; spread = pop = chipAlpha = 1; spinBoost = 0; streamsOn = true;
     converge = null;
-    stats.forEach((el) => { el.textContent = el.dataset.count; });
+    stats.forEach((el) => { el.textContent = el.dataset.count + (el.dataset.suffix || ''); });
   }
 
   function resetScene() {
@@ -3226,7 +3294,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
     restoreTitle();
     introT0 = null; spread = pop = chipAlpha = 1; spinBoost = 0;
     streams = []; streamsOn = false; nextSpawn.fill(0); converge = null;
-    stats.forEach((el) => { el.textContent = el.dataset.count; });
+    stats.forEach((el) => { el.textContent = el.dataset.count + (el.dataset.suffix || ''); });
     Object.assign(par, { tx: 0, ty: 0, x: 0, y: 0, px: -9999, py: -9999 });
     for (const [el] of layers) el.style.removeProperty('translate');
     for (const chip of chips) { chip._mx = 0; chip._my = 0; }
@@ -3258,7 +3326,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
       if (titleSplit && t >= 580) restoreTitle(true);
       const countProgress = 1 - Math.pow(1 - clamp01((t - 360) / 480), 3);
       stats.forEach((el) => {
-        const number = String(Math.round(Number(el.dataset.count) * countProgress));
+        const number = Math.round(Number(el.dataset.count) * countProgress) + (el.dataset.suffix || '');
         if (number !== el.textContent) el.textContent = number;
       });
       streamsOn = t >= 1100;
@@ -3589,7 +3657,6 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   reducedQuery.addEventListener('change', () => { if (!motionOK()) showFinal(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) showFinal(); });
   pauseOffscreen(section);
-  pauseOffscreen(section.querySelector('.ev-ticker'));
 })();
 (() => {
   const section = document.getElementById('evidence');
@@ -3957,9 +4024,8 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
       chip: '招引哪类企业？',
       question: '具身智能产业，|该优先招引|哪类企业？',
       category: '产业招引',
-      docno: 'ZY-2612-018',
-      conclusion: '优先对接|拥有量产验证能力的|核心零部件企业。',
-      action: '先圈定关键部件方向，再核查样机验证和产业配套条件。',
+      conclusion: '优先对接|有量产验证的|核心零部件企业。',
+      action: '先圈定部件方向，再核查验证与配套。',
       words: [/招/, /招引/, /招商/, /落地/, /园区/, /产业链/, /引进/, /企业名单/],
       compare: {
         chat: { output: '按核心零部件、整机和应用场景找候选企业。', source: '对话里的产业背景', trace: '回看前文', depth: '初筛方向', use: '初步了解方向' },
@@ -3967,7 +4033,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
         report: { source: '产业、政策和企业材料', depth: '核对验证能力，安排对接顺序', use: '招引上会材料' },
       },
       evidence: {
-        claim: [['优先对接', 3], '拥有', ['量产验证能力', 1, 2], '的|核心零部件企业。'],
+        claim: [['优先对接', 3], '有', ['量产验证', 1, 2], '的|核心零部件企业。'],
         hints: ['调研纪要原文', '覆盖率计算口径', '判断前提与适用边界'],
         paths: {
           1: ['原始依据', '量产验证能力', '产业链调研记录', '调研纪要 §2.1'],
@@ -3986,9 +4052,8 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
       chip: '布局哪些方向？',
       question: '科研院所|该优先布局|具身智能|哪些方向？',
       category: '科研布局',
-      docno: 'KY-2612-007',
-      conclusion: '优先布局|灵巧操作的|感知与闭环控制，|先建立|评测基线。',
-      action: '与合作方共建数据和测试场景，按阶段实验结果更新路线。',
+      conclusion: '优先布局|灵巧操作的|感知与闭环控制。',
+      action: '先建评测基线，再按实验结果排课题。',
       words: [/科研/, /研究/, /院所/, /课题/, /学科/, /实验室/, /论文/, /方向/, /布局/],
       compare: {
         chat: { output: '可关注灵巧操作、多模态感知等热点方向。', source: '对话里的领域背景', trace: '回看前文', depth: '方向线索', use: '了解研究热点' },
@@ -3996,17 +4061,17 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
         report: { source: '论文、项目、团队和设施材料', depth: '先建评测基线，再排课题顺序', use: '课题立项论证' },
       },
       evidence: {
-        claim: [['优先布局', 3], ['灵巧操作的|感知与闭环控制', 1, 2], '，|先建立|评测基线。'],
+        claim: [['优先布局', 3], ['灵巧操作的|感知与闭环控制', 1, 2], '。'],
         hints: ['路线对照表原文', '评测基线覆盖口径', '判断前提与适用边界'],
         paths: {
           1: ['原始依据', '感知与闭环控制', '技术路线对照', '路线对照表 §1.2'],
           2: ['计算口径', '已建评测基线占比', '候选方向表', '2 项 ÷ 6 项'],
-          3: ['适用边界', '先建评测基线', '判断前提', '方向初选'],
+          3: ['适用边界', '优先布局的条件', '判断前提', '方向初选'],
         },
         fact: { title: '灵巧操作技术路线对照', meta: '第 1 页 · §1.2 路线比较',
           quote: '多模态融合感知与接触反馈控制两条路线中，<mark>闭环控制缺少统一的评测基线</mark>，是现阶段最需要补齐的环节。' },
         metric: { title: '已建评测基线的方向占比', num: 2, den: 6, numText: '已建立评测基线的 2 个方向', denText: '候选研究方向 6 个' },
-        infer: { title: '先建评测基线的条件', meta: '适用于方向初选', premise: '真实环境评测平台可用，样本可持续获取。',
+        infer: { title: '优先布局的条件', meta: '适用于方向初选', premise: '真实环境评测平台可用，样本可持续获取。',
           pending: '触觉采集设备与工况数据的来源。', note: '课题立项以阶段实验结果为依据。' },
       },
     },
@@ -4015,9 +4080,8 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
       chip: '怎么分阶段投入？',
       question: '科技企业|该如何|分阶段投入|具身智能？',
       category: '技术投入',
-      docno: 'TR-2612-031',
-      conclusion: '先在|有明确交付条件的|工业场景|做窄场景验证，|再分阶段|扩大投入。',
-      action: '按客户试用和重复交付结果，决定下一阶段的预算与路线。',
+      conclusion: '先在|工业场景|验证，|再分阶段|扩大投入。',
+      action: '按试用与交付结果，定下一阶段预算。',
       words: [/投入/, /五年/, /产品/, /路线/, /商业化/, /客户/, /预算/, /量产/, /分阶段/],
       compare: {
         chat: { output: '可先从工业场景切入，再逐步扩展。', source: '对话里的行业背景', trace: '回看前文', depth: '大致方向', use: '了解行业趋势' },
@@ -4025,7 +4089,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
         report: { source: '技术、客户、供应链和政策材料', depth: '按阶段设验证节点与预算', use: '投入评审材料' },
       },
       evidence: {
-        claim: ['先在', ['有明确交付条件的|工业场景', 1], '做', ['窄场景验证', 2], '，|再', ['分阶段|扩大投入', 3], '。'],
+        claim: ['先在', ['工业场景', 1, 2], '验证，|再', ['分阶段|扩大投入', 3], '。'],
         hints: ['客户访谈纪要原文', '可交付场景占比口径', '判断前提与适用边界'],
         paths: {
           1: ['原始依据', '明确交付条件', '客户需求访谈', '访谈纪要 §3'],
@@ -4115,9 +4179,12 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
     const chips = [...form.querySelectorAll('[data-case]')];
     const status = card.querySelector('[data-case-status]');
     const scan = card.querySelector('.scan');
-    const f = { category: card.querySelector('[data-case-field="category"]'), docno: card.querySelector('[data-case-field="docno"]'), conclusion: card.querySelector('[data-case-field="conclusion"]'), action: card.querySelector('[data-case-field="action"]'), note: card.querySelector('[data-case-field="note"]') };
-    const meta = (c) => { f.category.textContent = c.category; f.docno.textContent = c.docno; };
-    const note = (c) => { f.note.textContent = `${c.evidence.fact.title} · ${c.evidence.fact.meta}`; };
+    const f = { category: card.querySelector('[data-case-field="category"]'), conclusion: card.querySelector('[data-case-field="conclusion"]'), action: card.querySelector('[data-case-field="action"]'), note: card.querySelector('[data-case-field="note"]') };
+    const meta = (c) => { f.category.textContent = c.category; };
+    const note = (c) => {   // footnote: source title + section only
+      const sec = c.evidence.fact.meta.match(/§[\d.]+/);
+      f.note.textContent = sec ? `${c.evidence.fact.title} · ${sec[0]}` : c.evidence.fact.title;
+    };
     const AUTO_MS = 8000;
     let auto = true, hovered = false, timer = 0, run = 0, progress = null, heroIn = true;
     const DONE = '3 条引用 · 已核验';
@@ -4140,7 +4207,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
     async function generate(c, question, loose = false) {
       const id = ++run;
       card.classList.add('is-generating');
-      status.textContent = '检索 16 类数据…';
+      status.textContent = '检索 20+ 类数据…';
       await typeInto(input, question, { maxDuration: 520 }); grow();
       if (id !== run) return;
       status.textContent = '交叉核验…';
@@ -4611,15 +4678,15 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   const samples = {
     government: {
       words: [/招/, /招引/, /招商/, /落地/, /园区/, /产业链/, /该招谁/, /引进/],
-      conclusion: '优先对接拥有量产验证能力的核心零部件企业。'
+      conclusion: '优先对接有量产验证的核心零部件企业。'
     },
     institute: {
       words: [/科研/, /研究/, /院所/, /课题/, /学科/, /实验室/, /论文/, /布局.*方向/, /方向/],
-      conclusion: '优先布局灵巧操作的感知与闭环控制方向，先建立评测基线，再与合作方共建数据和测试场景。'
+      conclusion: '优先布局灵巧操作的感知与闭环控制，先建评测基线。'
     },
     enterprise: {
       words: [/投入/, /五年/, /产品/, /路线/, /商业化/, /客户/, /研发预算/, /量产计划/],
-      conclusion: '先在有明确交付条件的工业场景做窄场景验证，再按客户试用和交付结果分阶段扩大投入。'
+      conclusion: '先在工业场景验证，再分阶段扩大投入。'
     }
   };
   for (const btn of buttons) samples[btn.dataset.sampleRole].question = btn.lastElementChild.textContent;
