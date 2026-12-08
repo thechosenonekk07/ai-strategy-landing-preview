@@ -122,7 +122,6 @@
   --aur-cyan: #22c3ee;
   --aur-sky: #96cdff;       
   --aur-lavender: #b8a8ff;
-  --aur-mint: #8ce8d6;      /* hero only */
   --aur-peri: #a9b9ff;      /* between sky and lavender: the third chapter glow */
   --aur-peach: #ffcdb2;
   --grad-brand: linear-gradient(135deg, #3b7bff 0%, #5a62ff 55%, #7c5cff 100%);
@@ -405,7 +404,7 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 .aurora i { position: absolute; border-radius: 50%; animation: aur-drift 26s var(--ease-in-out) infinite alternate; will-change: transform; }
 .aurora .a1 { width: 44vw; height: 44vw; left: 52%; top: -4%;  background: radial-gradient(circle, color-mix(in srgb, var(--aur-lavender) 50%, transparent), color-mix(in srgb, var(--aur-lavender) 0%, transparent) 66%); }
 .aurora .a2 { width: 40vw; height: 40vw; left: -6%; top: 26%; background: radial-gradient(circle, color-mix(in srgb, var(--aur-sky) 50%, transparent), color-mix(in srgb, var(--aur-sky) 0%, transparent) 66%); animation-duration: 30s; animation-delay: -8s; }
-.aurora .a3 { width: 34vw; height: 34vw; left: 40%; top: 56%; background: radial-gradient(circle, color-mix(in srgb, var(--aur-mint) 42%, transparent), color-mix(in srgb, var(--aur-mint) 0%, transparent) 66%); animation-duration: 34s; animation-delay: -15s; }
+.aurora .a3 { width: 34vw; height: 34vw; left: 40%; top: 56%; background: radial-gradient(circle, color-mix(in srgb, var(--aur-sky) 46%, transparent), color-mix(in srgb, var(--aur-sky) 0%, transparent) 66%); animation-duration: 34s; animation-delay: -15s; }
 .aurora .a4 { width: 24vw; height: 24vw; left: 82%; top: 58%; background: radial-gradient(circle, color-mix(in srgb, var(--aur-peach) 38%, transparent), color-mix(in srgb, var(--aur-peach) 0%, transparent) 66%); animation-duration: 28s; animation-delay: -4s; }
 @keyframes aur-drift {
   0%   { transform: translate3d(0, 0, 0) scale(1); }
@@ -510,7 +509,7 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
   background:
     radial-gradient(circle at 40% 40%, color-mix(in srgb, var(--aur-sky) 55%, transparent), transparent 55%),
     radial-gradient(circle at 62% 58%, color-mix(in srgb, var(--aur-lavender) 55%, transparent), transparent 55%),
-    radial-gradient(circle at 50% 70%, color-mix(in srgb, var(--aur-mint) 35%, transparent), transparent 60%);
+    radial-gradient(circle at 50% 70%, color-mix(in srgb, var(--aur-peri) 40%, transparent), transparent 60%);
   filter: blur(26px); animation: breathe 6s var(--ease-in-out) infinite;
 }
 @keyframes breathe { 50% { transform: scale(1.06) rotate(8deg); } }
@@ -661,7 +660,7 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 }
 .hero-report-type i::after {
   content: ""; position: absolute; left: 2px; right: 2px; top: 3px; height: 5px;
-  border-block: 1.5px solid var(--blue-600);
+  border-block: 1.5px solid var(--accent-mid);
 }
 .hero-report-type {
   display: inline-flex; align-items: center; gap: 8px; color: var(--ink-900);
@@ -669,7 +668,7 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 }
 .hero-report-type i {
   position: relative; width: 12px; height: 14px; border-radius: 2px;
-  border: 1.5px solid var(--blue-600);
+  border: 1.5px solid var(--accent-mid);
 }
 .hero-report-tag { padding: 2px 8px; border: 1px solid color-mix(in srgb, var(--glass-shade) 14%, transparent); border-radius: var(--r-pill); color: var(--ink-500); }
 .hero-report-body { position: relative; z-index: 1; padding: 12px 24px 4px; }
@@ -681,7 +680,7 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
   background: linear-gradient(100deg, color-mix(in srgb, var(--blue-100) 90%, transparent), color-mix(in srgb, var(--wash-violet) 70%, transparent) 60%, color-mix(in srgb, var(--wash-cyan) 60%, transparent)) no-repeat 0 0 / 100% 100%;
 }
 .hero-report-finding::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: var(--r-xs); background: var(--grad-brand); }
-.hero-report-finding span { color: var(--blue-700); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
+.hero-report-finding span { font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
 .hero-report-finding p { margin-top: 4px; font-size: clamp(15px, 1.15vw, 17px); font-weight: var(--fw-semibold); line-height: 1.5; word-break: keep-all; text-wrap: balance; min-height: 1.5em; }
 #overview .hero-report-finding > span { letter-spacing: .04em; }
 #overview .hero-report-note {
@@ -843,10 +842,10 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 .gkx-cap-visual > * { min-width: 0; }
 .gkx-cap-visual ul, .gkx-cap-visual ol { list-style: none; margin: 0; padding: 0; }
 .gkx-cap-visual p { margin: 0; }
-.gkx-v-label { color: var(--blue-700); font-size: var(--fs-xs); }
-.cv-tag { font-style: normal; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--blue-50); color: var(--blue-700); font-size: var(--fs-xs); white-space: nowrap; }
+.gkx-v-label { font-size: var(--fs-xs); }
+.cv-tag { font-style: normal; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-ink); font-size: var(--fs-xs); white-space: nowrap; }
 .cv-note { display: flex; align-items: center; gap: 8px; color: var(--ink-500); font-size: var(--fs-sm); }
-.cv-note::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--grad-brand); box-shadow: 0 0 0 4px var(--blue-50); }
+.cv-note::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--grad-brand); box-shadow: 0 0 0 4px var(--accent-soft); }
 .cv-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; color: var(--ink-500); font-size: var(--fs-xs); }
 .cv-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; border-radius: var(--r-tick); }
 .cv-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
@@ -879,10 +878,10 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
   position: relative; z-index: 1; justify-self: center; padding: 4px 10px; border-radius: var(--r-pill); white-space: nowrap;
   font-size: var(--fs-xs); color: var(--ink-400); background: var(--surface-0); border: 1px dashed var(--line-300);
 }
-.cv-road-track .is-done { color: var(--blue-700); border: 1px solid var(--blue-200); }
+.cv-road-track .is-done { color: var(--accent-ink); border: 1px solid var(--accent-line); }
 .cv-road-track .is-done::before { content: "✓ "; }
 .cv-road-track .is-now { color: var(--surface-0); font-weight: var(--fw-semibold); border: 1px solid transparent; background: var(--grad-brand); animation: cv-pulse 2.4s var(--ease-out) 900ms infinite; }
-.cv-road .cv-legend i.done { border: 1px solid var(--blue-200); background: var(--surface-0); }
+.cv-road .cv-legend i.done { border: 1px solid var(--accent-line); background: var(--surface-0); }
 .cv-road .cv-legend i.now { background: var(--grad-brand); }
 .cv-road .cv-legend i.next { border: 1px dashed var(--line-300); }
 
@@ -895,7 +894,7 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 }
 .cv-chain-col:not(:last-child)::after {
   content: "→"; position: absolute; right: -24px; top: 30px; display: grid; place-items: center; width: 20px; height: 20px;
-  border-radius: 50%; background: var(--surface-0); color: var(--blue-700); font-size: var(--fs-xs); box-shadow: var(--shadow-1);
+  border-radius: 50%; background: var(--surface-0); color: var(--accent-mid); font-size: var(--fs-xs); box-shadow: var(--shadow-1);
 }
 .cv-chain-col header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2px 8px; }
 .cv-chain-col header .gkx-v-label { grid-column: 1 / -1; }
@@ -908,10 +907,10 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
   display: flex; align-items: center; gap: 6px; min-width: 0; padding: 6px 8px; border-radius: var(--r-xs);
   background: var(--surface-0); border: 1px solid var(--line-200); color: var(--ink-700); font-size: var(--fs-sm); white-space: nowrap;
 }
-.cv-chain-col li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-400); }
+.cv-chain-col li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--grad-brand); }
 .cv-chain-col li.is-gap { color: var(--amber-800); background: var(--amber-50); border: 1px dashed var(--amber-400); }
 .cv-chain-col li.is-gap::before { background: var(--amber-400); }
-.cv-chain .cv-legend i { background: var(--blue-400); border-radius: 50%; width: 8px; height: 8px; }
+.cv-chain .cv-legend i { background: var(--grad-brand); border-radius: 50%; width: 8px; height: 8px; }
 .cv-chain .cv-legend i.gap { background: var(--amber-50); border: 1px dashed var(--amber-400); border-radius: var(--r-tick); width: 12px; }
 
 /* 04 企业服务 · a screening funnel that ends in three candidate cards */
@@ -919,13 +918,13 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 .cv-funnel { position: relative; display: grid; gap: 5px; }
 .cv-funnel li {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; width: var(--w); height: 44px; margin-inline: auto; padding: 0 20px; white-space: nowrap;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%); font-size: var(--fs-sm); color: var(--blue-800);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%); font-size: var(--fs-sm); color: var(--accent-ink);
   background: linear-gradient(90deg, color-mix(in srgb, var(--blue-400) var(--a), transparent), color-mix(in srgb, var(--aur-violet) var(--a), transparent));
 }
 .cv-funnel li b { font-family: var(--font-mono); font-weight: var(--fw-semibold); white-space: nowrap; }
 .cv-funnel li:last-child { color: var(--surface-0); background: var(--grad-brand); }
 .cv-funnel::after {
-  content: "→"; position: absolute; right: -19px; bottom: 12px; color: var(--blue-700); font-size: var(--fs-sm);
+  content: "→"; position: absolute; right: -19px; bottom: 12px; color: var(--accent-mid); font-size: var(--fs-sm);
 }
 .cv-firms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .cv-firms li {
@@ -939,10 +938,10 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 }
 .cv-firm-top strong { color: var(--ink-900); font-size: var(--fs-sm); font-weight: var(--fw-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cv-fit { display: grid; gap: 4px; color: var(--ink-500); font-size: var(--fs-xs); }
-.cv-fit::after { content: ""; height: 4px; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--blue-400) calc(var(--f) * 100%), var(--line-200) 0); }
+.cv-fit::after { content: ""; height: 4px; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--accent-mid) calc(var(--f) * 100%), var(--line-200) 0); }
 .cv-loc { color: var(--ink-500); font-size: var(--fs-xs); }
 .cv-next { display: flex; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--pc-rule); color: var(--ink-700); font-size: var(--fs-sm); }
-.cv-next::before { content: "→"; color: var(--blue-700); }
+.cv-next::before { content: "→"; color: var(--accent-mid); }
 
 /* narrow panels: every specimen keeps its idea, laid out for the width it gets */
 @container capv (max-width: 600px) {
@@ -999,8 +998,8 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
   .story-rail a > span b { color: var(--ink-400); font: var(--fw-semibold) var(--fs-xs)/1.5 var(--font-mono); }
   .story-rail:hover a > span, .story-rail:focus-within a > span { opacity: 1; translate: 0 0; }
   .story-rail a > i { position: relative; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--line-300); box-shadow: 0 0 0 3px var(--surface-0); transition: background-color var(--dur-2), scale var(--dur-2) var(--ease-out); }
-  .story-rail a:hover > i { background: var(--blue-300); }
-  .story-rail a[aria-current] { color: var(--blue-700); font-weight: var(--fw-medium); }
+  .story-rail a:hover > i { background: var(--accent-line); }
+  .story-rail a[aria-current] { color: var(--accent-ink); font-weight: var(--fw-medium); }
   .story-rail a[aria-current] > i { background: var(--grad-brand); scale: 1.25; }
   .story-rail a:focus-visible { outline: none; }
   .story-rail a:focus-visible > span { outline: 2px solid var(--blue-600); outline-offset: 1px; }
@@ -1037,7 +1036,7 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 @keyframes dt-turn { to { transform: rotate(1turn); } }
 .dt-suggestions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); align-items: flex-start; justify-content: center; }
 .dt-suggestions button { display: inline-flex; align-items: baseline; gap: var(--space-2); max-width: 100%; min-height: 36px; padding: 7px 12px; border: 1px solid var(--line-200); border-radius: var(--r-pill); background: var(--glass-light); color: var(--ink-700); text-align: left; line-height: 1.5; font-size: var(--fs-sm); transition: transform var(--dur-2) var(--ease-spring); }
-.dt-suggestions button:first-child { background: var(--blue-50); border-color: var(--blue-200); }
+.dt-suggestions button:first-child { background: var(--accent-soft); border-color: var(--accent-line); }
 .dt-suggestions button:hover { transform: translateY(-2px); }
 .dt-suggestions button:active { transform: scale(.98); }
 #trial .trial-result { display: grid; margin: var(--space-5) 0 0; padding: clamp(16px, 3vw, 30px); border: 1px solid var(--glass-light-line); border-radius: var(--r-md); }
@@ -1058,7 +1057,7 @@ html {scroll-padding-top: calc(var(--header) + 6px);}
 .site-end { background: var(--surface-50); border-top: 1px solid var(--line-200); }
 .dt-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); padding-block: var(--space-6); font-size: var(--fs-sm); color: var(--ink-700); }
 .dt-footer small { display: block; margin-top: var(--space-1); color: var(--ink-500); font-size: var(--fs-xs); }
-.dt-footer a { color: var(--blue-700); }
+.dt-footer a { color: var(--accent-ink); }
 .dt-footer a span { display: inline-block; transition: transform var(--dur-2) var(--ease-spring); }
 .dt-footer a:hover span { transform: translateY(-2px); }
 @media (max-width: 520px) {
@@ -1101,10 +1100,6 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
 #solutions, #evidence, #scenarios { background-color: var(--surface-50); }
 #capabilities, #comparison { background-color: var(--surface-0); }
 #solutions    { --b1x: 6%;  --b1y: 12%; --b2x: 94%; --b2y: 70%; --b3x: 50%; --b3y: 108%; }
-/* 07 · two faint orbits behind the question box, the hero's orbit coming back at the end */
-.story-bg--trial::before, .story-bg--trial::after { content: ""; position: absolute; left: 50%; top: 55%; translate: -50% -50%; rotate: -4deg; border-radius: 50%; pointer-events: none; }
-.story-bg--trial::before { width: min(1240px, 130vw); height: 520px; border: 1px solid color-mix(in srgb, var(--aur-violet) 16%, transparent); }
-.story-bg--trial::after { width: min(900px, 96vw); height: 360px; border: 1px dashed color-mix(in srgb, var(--aur-blue) 18%, transparent); }
 #overview .hero-report { display: flex; flex-direction: column; min-height: 436px; }
 #overview .hq { padding-bottom: 10px; }
 #overview .hero-report-body { flex: 1; display: flex; flex-direction: column; padding-top: 22px; }
@@ -1135,7 +1130,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   background: transparent; color: var(--ink-500); font: var(--fw-medium) 15px/1.4 var(--font-sans); white-space: nowrap; cursor: pointer;
   transition: color var(--dur-2);
 }
-.sol-tabs button:hover { color: var(--blue-700); }
+.sol-tabs button:hover { color: var(--accent-ink); }
 .sol-tabs button[aria-selected="true"] { color: #fff; }
 .sol-tabs button:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 2px; }
 .sol-progress { position: absolute; left: 22%; right: 22%; bottom: 4px; height: 2px; border-radius: var(--r-tick); background: rgba(255, 255, 255, .85); transform: scaleX(0); transform-origin: left; }
@@ -1155,9 +1150,9 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
 .sol-screen.gkx-cap-visual { min-height: clamp(260px, 25vw, 330px); border-radius: 0; padding: clamp(16px, 2vw, 28px); background: linear-gradient(142deg, #fff, var(--surface-50)); }
 .sol-copy { min-width: 0; }
 .sol-was { margin: 0 0 10px; }
-.sol-was s { color: var(--ink-400); font-size: var(--fs-sm); letter-spacing: .06em; text-decoration-color: var(--blue-400); text-decoration-thickness: 2px; }
+.sol-was s { color: var(--ink-400); font-size: var(--fs-sm); letter-spacing: .06em; text-decoration-color: var(--accent-mid); text-decoration-thickness: 2px; }
 .sol-copy h3 { margin: 0; font-size: clamp(22px, 2vw, 28px); font-weight: var(--fw-semibold); line-height: 1.35; letter-spacing: var(--ls-heading); text-wrap: balance; }
-.sol-line { margin: 12px 0 0; color: var(--ink-500); font-size: var(--fs-lead); line-height: 1.6; text-wrap: balance; }
+.sol-line { margin: 12px 0 0; color: var(--ink-500); font-size: var(--fs-lead); line-height: 1.6; text-wrap: balance; word-break: keep-all; }
 @media (max-width: 899px) {
   .sol-stage { grid-template-columns: 1fr; gap: 18px; }
   .sol-copy { order: -1; text-align: center; }
@@ -1180,50 +1175,66 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
 .cv-risk-flag::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 18px; background: var(--amber-600); }
 .cv-risk-list { display: grid; gap: 8px; }
 .cv-risk-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--line-200); border-radius: var(--r-sm); background: #fff; font-size: var(--fs-sm); }
-.cv-risk-list span { padding: 1px 8px; border-radius: var(--r-pill); background: var(--blue-50); color: var(--blue-700); font-size: var(--fs-xs); }
+.cv-risk-list span { padding: 1px 8px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-ink); font-size: var(--fs-xs); }
 .cv-risk-list strong { min-width: 0; overflow: hidden; color: var(--ink-900); font-weight: var(--fw-medium); text-overflow: ellipsis; white-space: nowrap; }
 .cv-risk-list em { font-style: normal; font-size: var(--fs-xs); color: var(--ink-500); }
 .cv-risk-list em::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--line-300); vertical-align: 0; }
 .cv-risk-list .is-high { border-color: color-mix(in srgb, var(--amber-400) 55%, transparent); background: var(--amber-50); }
 .cv-risk-list .is-high em { color: var(--amber-800); }
 .cv-risk-list .is-high em::before { background: var(--amber-600); box-shadow: 0 0 0 3px var(--amber-100); }
-.cv-risk-list .is-mid em::before { background: var(--blue-400); }
-.flow { position: relative; display: grid; grid-template-columns: minmax(130px, 1fr) auto minmax(130px, 1fr); align-items: center; gap: clamp(36px, 5vw, 90px); max-width: 1080px; margin-inline: auto; padding-block: 8px; }
+.cv-risk-list .is-mid em::before { background: var(--accent-mid); }
+.flow { position: relative; display: grid; grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr); align-items: center; gap: clamp(40px, 5.6vw, 110px); max-width: 1280px; margin-inline: auto; padding-block: clamp(20px, 3vh, 36px); }
+/* a faint field of dots under the whole flow: the skeleton reads at the size of the other chapters without a card */
+.flow::after { content: ""; position: absolute; inset: -36px 0; z-index: 0; pointer-events: none; background: radial-gradient(circle, color-mix(in srgb, var(--accent-mid) 30%, transparent) 1.1px, transparent 1.6px) 0 0 / 24px 24px;
+  -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 30%, transparent 78%); mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 30%, transparent 78%); }
 .flow-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.flow-base { fill: none; stroke: var(--ill-line); stroke-width: 1.5; }
-.flow-run { fill: none; stroke: url(#flow-grad); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 40px calc(var(--len, 400) * 1px); stroke-dashoffset: 40px; opacity: 0; }
-.flow-end { position: relative; z-index: 1; display: grid; justify-items: center; gap: 14px; margin: 0; }
-.flow-glyph { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(91, 143, 255, .28), 0 0 0 12px rgba(91, 143, 255, .06), var(--shadow-1); }
-.flow-out .flow-glyph { background: var(--grad-brand); box-shadow: 0 0 0 12px rgba(106, 92, 255, .08), var(--glow-brand); }
-.flow-glyph svg { width: 30px; height: 30px; fill: none; stroke: var(--blue-700); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.flow-out .flow-glyph svg { stroke: #fff; }
-.flow-end b { font-size: var(--fs-h4); font-weight: var(--fw-semibold); }
-.flow-agents { position: relative; z-index: 1; display: grid; gap: clamp(24px, 2.8vw, 38px); margin: 0; padding: 0; list-style: none; }
-.flow-agent { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 18px; padding-right: 28px; }
-.flow-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-paper); background: #fff; box-shadow: inset 0 0 0 1px rgba(91, 143, 255, .25), 0 10px 24px -12px rgba(60, 90, 200, .4); transition: background var(--dur-3), box-shadow var(--dur-3); }
-.flow-icon svg { width: 26px; height: 26px; fill: none; stroke: var(--blue-700); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-3); }
+.flow-base { fill: none; stroke: color-mix(in srgb, var(--accent-mid) 20%, #fff); stroke-width: 1.6; }
+.flow-run { fill: none; stroke: url(#flow-grad); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 44px calc(var(--len, 400) * 1px); stroke-dashoffset: 44px; opacity: 0; }
+.flow-end { position: relative; z-index: 1; display: grid; justify-items: center; gap: 16px; margin: 0; }
+.flow-glyph { position: relative; display: block; }
+.flow-glyph::before { content: ""; position: absolute; inset: -34%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-mid) 16%, transparent), transparent); }
+.flow-glyph svg { display: block; height: auto; overflow: visible; }
+.flow-in .flow-glyph svg { width: clamp(150px, 13vw, 192px); }
+.flow-out .flow-glyph svg { width: clamp(136px, 11.6vw, 172px); }
+.flow-end b { font-size: clamp(18px, 1.5vw, 22px); font-weight: var(--fw-semibold); }
+.fn-bubble { fill: #fff; stroke: var(--accent-line); stroke-width: 1.2; filter: drop-shadow(0 16px 26px rgba(60, 90, 200, .16)); }
+.fn-q, .fn-bar { fill: url(#r10-fill); }
+.fn-qmark { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.fn-line { fill: var(--ill-fill); }
+.fn-sheet { fill: var(--hs-paper-3); stroke: var(--ill-line); }
+.fn-paper { fill: #fff; stroke: var(--accent-line); filter: drop-shadow(0 18px 28px rgba(60, 90, 200, .18)); }
+.fn-claim { fill: var(--accent-soft); stroke: var(--accent-line); }
+.fn-cite { fill: var(--amber-50); stroke: var(--amber-400); }
+.fn-stamp { transform-box: fill-box; transform-origin: center; rotate: -12deg; }
+.fn-stamp circle { fill: rgba(255, 255, 255, .7); stroke: var(--accent-mid); stroke-width: 2; stroke-dasharray: 4 2; }
+.fn-stamp path { fill: none; stroke: var(--accent-mid); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.flow-agents { position: relative; z-index: 1; display: grid; gap: clamp(38px, 5vw, 76px); margin: 0; padding: 0; list-style: none; }
+.flow-agent { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; padding-right: 36px; }
+.flow-icon { display: grid; place-items: center; width: 76px; height: 76px; border-radius: var(--r-paper); background: #fff; box-shadow: inset 0 0 0 1px var(--accent-line), 0 12px 26px -14px rgba(60, 90, 200, .45); transition: background var(--dur-3), box-shadow var(--dur-3); }
+.flow-icon svg { width: 32px; height: 32px; fill: none; stroke: url(#r10-ico); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-3); }
 .flow-agent:hover .flow-icon { background: var(--grad-brand); box-shadow: var(--glow-brand); }
 .flow-agent:hover .flow-icon svg { stroke: #fff; }
-.flow-agent h3 { margin: 0; font-size: var(--fs-h4); font-weight: var(--fw-semibold); line-height: 1.4; }
-.flow-agent p { margin: 2px 0 0; color: var(--ink-500); font-size: var(--fs-body); }
-.flow-agent small { display: block; margin-top: 6px; color: var(--blue-700); font-size: var(--fs-sm); opacity: .8; }
+.flow-agent h3 { margin: 0; font-size: clamp(19px, 1.7vw, 24px); font-weight: var(--fw-semibold); line-height: 1.4; }
+.flow-agent p { margin: 4px 0 0; color: var(--ink-500); font-size: clamp(16px, 1.3vw, 18px); }
+.flow-agent small { display: block; margin-top: 8px; font-size: var(--fs-body); }
 @media (prefers-reduced-motion: no-preference) {
   .flow.is-in .flow-run { opacity: 1; animation: flow-run 4.2s var(--ease-in-out) infinite; }
   .flow.is-in .flow-run.out { animation-delay: 1.5s; }
   .flow.is-paused .flow-run { animation-play-state: paused; }
+  .fn-stamp { transition: scale 420ms var(--ease-spring) 900ms, opacity 200ms 900ms; }
+  .js .flow:not(.is-in) .fn-stamp { scale: .3; opacity: 0; }
 }
-@keyframes flow-run { 0% { stroke-dashoffset: 40px; } 42%, 100% { stroke-dashoffset: calc(var(--len, 400) * -1px); } }
+@keyframes flow-run { 0% { stroke-dashoffset: 44px; } 42%, 100% { stroke-dashoffset: calc(var(--len, 400) * -1px); } }
 @media (max-width: 899px) {
-  .flow { grid-template-columns: 1fr; gap: 0; max-width: 440px; }
-  .flow-wires { display: none; }
-  .flow::before { content: ""; position: absolute; left: 27px; top: 40px; bottom: 40px; width: 2px; background: linear-gradient(180deg, var(--blue-200), var(--aur-lavender)); }
+  .flow { grid-template-columns: 1fr; gap: 0; max-width: 460px; }
+  .flow-wires, .flow::after, .flow-glyph::before { display: none; }
+  .flow::before { content: ""; position: absolute; left: 31px; top: 48px; bottom: 48px; width: 2px; background: linear-gradient(180deg, var(--accent-line), var(--aur-lavender)); }
   .flow-end { grid-auto-flow: column; justify-content: start; align-items: center; gap: 18px; }
-  .flow-glyph { width: 56px; height: 56px; box-shadow: 0 0 0 1px rgba(91, 143, 255, .28), 0 0 0 6px var(--surface-0); }
-  .flow-out .flow-glyph { box-shadow: 0 0 0 6px var(--surface-0), var(--glow-brand); }
-  .flow-glyph svg { width: 24px; height: 24px; }
+  .flow-in .flow-glyph svg, .flow-out .flow-glyph svg { width: 64px; }
   .flow-agents { padding-block: 26px; }
-  .flow-agent { padding-right: 0; }
-  .flow-icon { box-shadow: inset 0 0 0 1px rgba(91, 143, 255, .25), 0 0 0 6px var(--surface-0); }
+  .flow-agent { gap: 16px; padding-right: 0; }
+  .flow-icon { width: 64px; height: 64px; box-shadow: inset 0 0 0 1px var(--accent-line), 0 0 0 6px var(--surface-0); }
+  .flow-agent p { font-size: var(--fs-body); }
 }
 .ev-split { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(32px, 5vw, 88px); }
 .ev-split .section-heading { margin: 0; text-align: left; }
@@ -1241,12 +1252,12 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
 @media (forced-colors: active) { .ev-legend b { background: none; -webkit-text-fill-color: currentColor; } }
 .ev-legend span { color: var(--ink-700); font-size: var(--fs-h4); font-weight: var(--fw-medium); }
 .ev-key { align-self: center; width: 22px; height: 22px; fill: none; stroke: var(--line-300); stroke-width: 1.2; }
-.ev-legend [data-ring="1"] .ev-key circle:nth-child(1), .ev-legend [data-ring="2"] .ev-key circle:nth-child(2), .ev-legend [data-ring="3"] .ev-key circle:nth-child(3) { stroke: var(--blue-600); stroke-width: 2; }
+.ev-legend [data-ring="1"] .ev-key circle:nth-child(1), .ev-legend [data-ring="2"] .ev-key circle:nth-child(2), .ev-legend [data-ring="3"] .ev-key circle:nth-child(3) { stroke: url(#r10-ico); stroke-width: 2; }
 .ev-orbit { position: relative; justify-self: center; width: min(100%, 580px); aspect-ratio: 1; container-type: inline-size; }
 .ev-ring { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border: 1px solid; border-radius: 50%; transition: border-color var(--dur-3), box-shadow var(--dur-3); }
-.ev-ring[data-ring="1"] { width: 46cqw; height: 46cqw; border-color: rgba(59, 123, 255, .35); background: radial-gradient(circle, rgba(91, 143, 255, .1), transparent 72%); }
-.ev-ring[data-ring="2"] { width: 70cqw; height: 70cqw; border-color: rgba(106, 92, 255, .32); border-style: dashed; }
-.ev-ring[data-ring="3"] { width: 94cqw; height: 94cqw; border-color: rgba(124, 92, 255, .2); }
+.ev-ring[data-ring="1"] { width: 46cqw; height: 46cqw; border-color: color-mix(in srgb, var(--accent-mid) 34%, transparent); background: radial-gradient(circle, color-mix(in srgb, var(--accent-mid) 9%, transparent), transparent 72%); }
+.ev-ring[data-ring="2"] { width: 70cqw; height: 70cqw; border-color: color-mix(in srgb, var(--accent-mid) 30%, transparent); border-style: dashed; }
+.ev-ring[data-ring="3"] { width: 94cqw; height: 94cqw; border-color: color-mix(in srgb, var(--accent-mid) 20%, transparent); }
 .ev-core {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; align-content: center; gap: 2px;
   width: 28cqw; height: 28cqw; margin: 0; border-radius: 50%; background: var(--grad-brand); color: #fff; outline: 0;
@@ -1263,16 +1274,14 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line-200); border-radius: var(--r-pill);
   background: #fff; color: var(--ink-700); font-size: var(--fs-sm); white-space: nowrap; box-shadow: var(--shadow-1); transition: opacity var(--dur-2), color var(--dur-2), border-color var(--dur-2);
 }
-.ev-sources li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--blue-400); }
+.ev-sources li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--grad-brand); }
 .ev-sources li[data-ring="2"] { --rad: 35cqw; }
-.ev-sources li[data-ring="2"]::before { background: var(--hs-stamp); }
 .ev-sources li[data-ring="3"] { --rad: 47cqw; }
-.ev-sources li[data-ring="3"]::before { background: var(--aur-violet); }
 /* one layer at a time: the chosen ring and its sources come forward, the others step back */
 .ev-sources li { opacity: .38; }
 .ev-split[data-active="1"] :is(.ev-sources [data-ring="1"], .ev-ring[data-ring="1"]),
 .ev-split[data-active="2"] :is(.ev-sources [data-ring="2"], .ev-ring[data-ring="2"]),
-.ev-split[data-active="3"] :is(.ev-sources [data-ring="3"], .ev-ring[data-ring="3"]) { opacity: 1; color: var(--blue-700); border-color: var(--blue-400); box-shadow: 0 0 0 4px rgba(22, 93, 255, .06); }
+.ev-split[data-active="3"] :is(.ev-sources [data-ring="3"], .ev-ring[data-ring="3"]) { opacity: 1; color: var(--accent-ink); border-color: var(--accent-mid); box-shadow: 0 0 0 4px var(--accent-soft); }
 .ev-split[data-active] .ev-ring { transition: border-color var(--dur-3), box-shadow var(--dur-3); }
 @media (prefers-reduced-motion: no-preference) {
   .ev-ring[data-ring="2"] { animation: ev-spin 90s linear infinite; }
@@ -1299,79 +1308,111 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   .ev-core svg { width: 20px; height: 20px; margin-bottom: 0; }
   .ev-core small { display: none; }
 }
-.vs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr) minmax(0, 1fr); align-items: center; gap: clamp(16px, 3vw, 52px); max-width: 1180px; margin-inline: auto; }
-.vs-col { display: flex; flex-direction: column; min-width: 0; padding: clamp(18px, 2vw, 28px); border-radius: var(--r-card); }
-.vs-col.is-ours {
-  position: relative; isolation: isolate; padding: clamp(24px, 2.8vw, 38px); background: var(--pc-bg);
+.cmp {
+  position: relative; display: grid; grid-template-columns: minmax(132px, .72fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.32fr);
+  grid-template-rows: auto repeat(5, auto); max-width: 1180px; margin-inline: auto;
+}
+.cmp > * { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.cmp-col dl { grid-row: 2 / -1; display: grid; grid-template-rows: subgrid; margin: 0; }
+.cmp-head { display: grid; align-content: end; gap: 14px; padding: 0 clamp(14px, 1.8vw, 26px) 18px; }
+.cmp-art { padding: 10px 8px; border: 1px solid rgba(214, 226, 250, .7); border-radius: var(--r-md); background: rgba(255, 255, 255, .6); }
+.cmp-col.is-ours .cmp-art { padding: 12px 10px; border-color: transparent; background: linear-gradient(135deg, rgba(219, 232, 255, .6), rgba(238, 234, 255, .55)); }
+.cmp-art svg { display: block; width: 100%; height: auto; }
+.cmp-art .ca-ask { fill: var(--ill-blue); }
+.cmp-art .ca-avatar { fill: var(--ill-soft); stroke: var(--ill-line); }
+.cmp-art .ca-bubble, .cmp-art .ca-rows rect { fill: #fff; stroke: var(--ill-line); }
+.cmp-art .ca-sq rect { fill: var(--ill-blue); }
+.cmp-art .ca-line { fill: var(--ill-fill); }
+.cmp-art .ca-unknown circle { fill: var(--ill-soft); stroke: var(--ill-line); }
+.cmp-art .ca-unknown path { fill: none; stroke: var(--ill-muted); stroke-width: 1.5; stroke-linecap: round; }
+.cmp-art .ca-scroll { fill: var(--ill-soft); }
+.cmp-art .ca-thumb { fill: var(--ill-line); }
+.cmp-art .ca-sheet { fill: #fff; stroke: var(--accent-line); }
+.cmp-art .ca-bar { fill: url(#r10-fill); }
+.cmp-art .ca-pill { fill: color-mix(in srgb, var(--ill-ok) 8%, #fff); stroke: color-mix(in srgb, var(--ill-ok) 28%, #fff); }
+.cmp-art .ca-pill-dot { fill: var(--ill-ok); }
+.cmp-art .ca-claim { fill: var(--accent-soft); stroke: var(--accent-line); }
+.cmp-art .ca-label { fill: var(--ill-mark); }
+.cmp-art .ca-rule { stroke: var(--ill-line); }
+.cmp-art .ca-src { fill: var(--amber-100); }
+.cmp-art .ca-cite circle { fill: var(--amber-50); stroke: var(--amber-400); }
+.cmp-art .ca-cite path { fill: none; stroke: var(--amber-800); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.cmp-art .ca-stamp { transform-box: fill-box; transform-origin: center; rotate: -12deg; }
+.cmp-art .ca-stamp circle { fill: rgba(255, 255, 255, .7); stroke: var(--accent-mid); stroke-width: 2; stroke-dasharray: 4 2; }
+.cmp-art .ca-stamp path { fill: none; stroke: var(--accent-mid); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cmp-head h3 { display: grid; gap: 2px; margin: 0; }
+.cmp-head h3 span { color: var(--ink-500); font-size: var(--fs-body); font-weight: var(--fw-medium); }
+.cmp-head h3 b { color: var(--ink-700); font-size: clamp(22px, 2vw, 28px); font-weight: var(--fw-semibold); line-height: 1.2; letter-spacing: var(--ls-heading); }
+.cmp-dims li, .cmp-col dl > div { display: flex; align-items: center; min-height: 58px; padding: 10px clamp(14px, 1.8vw, 26px); border-top: 1px solid var(--line-200); transition: background var(--dur-2); }
+.cmp-dims li:last-child, .cmp-col dl > div:last-child { border-bottom: 1px solid var(--line-200); }
+.cmp-col.is-ours dl > div:last-child { border-bottom-color: transparent; }
+.cmp-dims li.cmp-corner { border-top: 0; }
+.cmp-dims li { gap: 10px; padding-left: 4px; color: var(--ink-700); font-size: var(--fs-body); font-weight: var(--fw-medium); }
+.cmp-ico { flex: none; width: 20px; height: 20px; fill: none; stroke: url(#r10-ico); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cmp-col dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cmp-col dd { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; margin: 0; color: var(--ink-500); font-size: var(--fs-body); line-height: 1.5; }
+.cmp-col .is-sum dd { color: var(--ink-700); font-weight: var(--fw-medium); }
+.cmp-meter { display: inline-flex; flex: none; gap: 3px; }
+.cmp-meter i { width: 16px; height: 5px; border-radius: var(--r-tick); background: var(--line-200); }
+.cmp-meter[data-lv="1"] i:nth-child(1), .cmp-meter[data-lv="2"] i:nth-child(-n+2), .cmp-meter[data-lv="3"] i { background: color-mix(in srgb, var(--accent-mid) 50%, #fff); }
+/* pointing at a row lights that dimension across all three columns */
+.cmp:has(.cmp-col dl > div:nth-child(1):hover, .cmp-dims li:nth-child(2):hover) :is(.cmp-col dl > div:nth-child(1), .cmp-dims li:nth-child(2)),
+.cmp:has(.cmp-col dl > div:nth-child(2):hover, .cmp-dims li:nth-child(3):hover) :is(.cmp-col dl > div:nth-child(2), .cmp-dims li:nth-child(3)),
+.cmp:has(.cmp-col dl > div:nth-child(3):hover, .cmp-dims li:nth-child(4):hover) :is(.cmp-col dl > div:nth-child(3), .cmp-dims li:nth-child(4)),
+.cmp:has(.cmp-col dl > div:nth-child(4):hover, .cmp-dims li:nth-child(5):hover) :is(.cmp-col dl > div:nth-child(4), .cmp-dims li:nth-child(5)),
+.cmp:has(.cmp-col dl > div:nth-child(5):hover, .cmp-dims li:nth-child(6):hover) :is(.cmp-col dl > div:nth-child(5), .cmp-dims li:nth-child(6)) { background: var(--accent-soft); }
+/* the raised column: its margin and padding cancel, so its rows stay on the shared grid */
+.cmp-col.is-ours {
+  position: relative; isolation: isolate; margin-block: -20px; padding-block: 20px; border-radius: var(--r-card); background: var(--pc-bg);
   box-shadow: var(--pc-shadow), 0 40px 80px -40px rgba(80, 90, 255, .55);
 }
-.vs-col.is-ours::before {
+.cmp-col.is-ours::before {
   content: ""; position: absolute; inset: 0; z-index: -1; padding: 1.5px; border-radius: inherit; background: var(--grad-brand);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-.vs-art { margin: 0 0 20px; padding: 12px 8px; border: 1px solid rgba(214, 226, 250, .7); border-radius: var(--r-md); background: rgba(255, 255, 255, .6); }
-.vs-col.is-ours .vs-art { padding: 14px 10px; border-color: transparent; background: linear-gradient(135deg, rgba(219, 232, 255, .6), rgba(238, 234, 255, .55)); }
-.vs-art svg { display: block; width: 100%; height: auto; }
-.vs-art .vs-ask { fill: var(--ill-blue); }
-.vs-art .vs-avatar { fill: var(--ill-soft); stroke: var(--ill-line); }
-.vs-art .vs-bubble, .vs-art .vs-rows rect { fill: #fff; stroke: var(--ill-line); }
-.vs-art .vs-sq rect { fill: var(--ill-blue); }
-.vs-art .vs-line { fill: var(--ill-fill); }
-.vs-art .vs-unknown circle { fill: var(--ill-soft); stroke: var(--ill-line); }
-.vs-art .vs-unknown path { fill: none; stroke: var(--ill-muted); stroke-width: 1.5; stroke-linecap: round; }
-.vs-art .vs-scroll { fill: var(--ill-soft); }
-.vs-art .vs-thumb { fill: var(--ill-line); }
-.vs-art .vs-sheet { fill: #fff; stroke: rgba(91, 143, 255, .35); }
-.vs-art .vs-pill { fill: color-mix(in srgb, var(--ill-ok) 8%, #fff); stroke: color-mix(in srgb, var(--ill-ok) 28%, #fff); }
-.vs-art .vs-pill-dot { fill: var(--ill-ok); }
-.vs-art .vs-claim { fill: rgba(91, 143, 255, .08); stroke: rgba(91, 143, 255, .3); }
-.vs-art .vs-label { fill: var(--ill-mark); }
-.vs-art .vs-rule { stroke: var(--ill-line); }
-.vs-art .vs-src { fill: var(--amber-100); }
-.vs-art .vs-cite circle { fill: var(--amber-50); stroke: var(--amber-400); }
-.vs-art .vs-cite path { fill: none; stroke: var(--amber-800); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-.vs-art .vs-stamp { transform-box: fill-box; transform-origin: center; rotate: -12deg; }
-.vs-art .vs-stamp circle { fill: rgba(255, 255, 255, .7); stroke: var(--hs-stamp); stroke-width: 2; stroke-dasharray: 4 2; }
-.vs-art .vs-stamp path { fill: none; stroke: var(--hs-stamp); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.vs-col h3 { display: grid; gap: 4px; margin: 0 0 18px; }
-.vs-col h3 span { color: var(--ink-500); font-size: var(--fs-body); font-weight: var(--fw-medium); }
-.vs-col h3 b { color: var(--ink-700); font-size: clamp(24px, 2.2vw, 30px); font-weight: var(--fw-semibold); line-height: 1.2; letter-spacing: var(--ls-heading); }
-.vs-col.is-ours h3 span { color: var(--blue-700); }
-.vs-col.is-ours h3 b { color: var(--blue-700); font-size: clamp(30px, 2.8vw, 38px); background: var(--grad-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-@media (forced-colors: active) { .vs-col.is-ours h3 b { background: none; -webkit-text-fill-color: currentColor; } }
-.vs-meters { display: grid; gap: 10px; margin: 0; padding: 0 0 18px; border-bottom: 1px dashed var(--line-300); list-style: none; }
-.vs-meters li { display: flex; align-items: center; gap: 12px; color: var(--ink-500); font-size: var(--fs-sm); }
-.vs-meters li > span { flex: 1; }
-.vs-meter { display: inline-flex; gap: 4px; }
-.vs-meter i { width: 22px; height: 6px; border-radius: var(--r-tick); background: var(--line-200); }
-.vs-meter[data-lv="1"] i:nth-child(1), .vs-meter[data-lv="2"] i:nth-child(-n+2), .vs-meter[data-lv="3"] i { background: var(--blue-300); }
-.vs-col.is-ours .vs-meters li { color: var(--ink-700); }
-.vs-col.is-ours .vs-meter i { width: 26px; background: var(--grad-brand); }
-.vs-col.is-ours .vs-meters li::after {
-  content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='m2 5.2 2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat, var(--grad-brand);
+.cmp-col.is-ours h3 b { color: var(--accent-ink); font-size: clamp(30px, 2.8vw, 38px); background: var(--grad-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.cmp-col.is-ours dl > div { gap: 10px; border-color: var(--accent-line); }
+.cmp-col.is-ours dl > div::before {
+  content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='m2 5.2 2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px no-repeat, var(--grad-brand);
 }
-.vs-note { margin: 0; padding-top: 16px; color: var(--ink-500); font-size: var(--fs-body); }
-.vs-col.is-ours .vs-note { color: var(--ink-900); font-size: var(--fs-lead); font-weight: var(--fw-medium); }
-.vs-col:not(.is-ours) :is(.vs-art, h3, .vs-meters) { opacity: .9; }
+.cmp-col.is-ours dd { color: var(--ink-900); font-weight: var(--fw-medium); }
+.cmp-col.is-ours .cmp-meter i { width: 18px; background: var(--grad-brand); }
+.cmp-col.is-ours .is-sum dd span { color: var(--accent-ink); font-size: var(--fs-lead); font-weight: var(--fw-semibold); background: var(--grad-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+@media (forced-colors: active) { :is(.cmp-col.is-ours h3 b, .cmp-col.is-ours .is-sum dd span) { background: none; -webkit-text-fill-color: currentColor; } }
 @media (prefers-reduced-motion: no-preference) {
-  .vs-col.is-ours .vs-claim-bar { transform-box: fill-box; transform-origin: left; transition: scale 700ms var(--ease-out) 350ms; }
-  .vs-col.is-ours .vs-cite { transition: opacity 300ms var(--ease-out) 900ms; }
-  .vs-col.is-ours .vs-stamp { transition: scale 420ms var(--ease-spring) 1100ms, opacity 200ms 1100ms; }
-  .js .vs-col.is-ours:not(.is-in) .vs-claim-bar { scale: 0 1; }
-  .js .vs-col.is-ours:not(.is-in) .vs-cite { opacity: 0; }
-  .js .vs-col.is-ours:not(.is-in) .vs-stamp { scale: .3; opacity: 0; }
+  .cmp-col.is-ours dl > div::before { transition: scale 380ms var(--ease-spring), opacity 200ms; }
+  .cmp-col.is-ours dl > div:nth-child(2)::before { transition-delay: 90ms; } .cmp-col.is-ours dl > div:nth-child(3)::before { transition-delay: 180ms; }
+  .cmp-col.is-ours dl > div:nth-child(4)::before { transition-delay: 270ms; } .cmp-col.is-ours dl > div:nth-child(5)::before { transition-delay: 360ms; }
+  .cmp-art .ca-claim-bar { transform-box: fill-box; transform-origin: left; transition: scale 700ms var(--ease-out) 350ms; }
+  .cmp-art .ca-cite { transition: opacity 300ms var(--ease-out) 900ms; }
+  .cmp-art .ca-stamp { transition: scale 420ms var(--ease-spring) 1100ms, opacity 200ms 1100ms; }
+  .js .cmp:not(.is-in) .cmp-col.is-ours dl > div::before { scale: .3; opacity: 0; }
+  .js .cmp:not(.is-in) .ca-claim-bar { scale: 0 1; }
+  .js .cmp:not(.is-in) .ca-cite { opacity: 0; }
+  .js .cmp:not(.is-in) .ca-stamp { scale: .3; opacity: 0; }
 }
 @media (max-width: 899px) {
-  .vs { grid-template-columns: 1fr; max-width: 480px; gap: 12px; }
-  .vs-col.is-ours { order: -1; margin-bottom: 8px; }
-  .vs-col:not(.is-ours) { display: grid; grid-template-columns: 120px minmax(0, 1fr); grid-template-areas: "art head" "art meters" "art note"; column-gap: 18px; align-items: start; padding-inline: 4px; }
-  .vs-col:not(.is-ours) .vs-art { grid-area: art; margin: 0; padding: 6px 4px; }
-  .vs-col:not(.is-ours) h3 { grid-area: head; margin-bottom: 10px; }
-  .vs-col:not(.is-ours) h3 b { font-size: 22px; }
-  .vs-col:not(.is-ours) .vs-meters { grid-area: meters; gap: 6px; padding-bottom: 10px; }
-  .vs-col:not(.is-ours) .vs-note { grid-area: note; padding-top: 8px; font-size: var(--fs-sm); }
+  /* the strategist's card on top with the dimension names; the two others side by side below, same row order */
+  .cmp { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 12px 10px; max-width: 560px; }
+  .cmp > * { grid-row: auto; display: block; }
+  .cmp > .cmp-dims { display: none; }
+  .cmp-col.is-ours { grid-column: 1 / -1; order: -1; margin-block: 0 6px; padding-block: 8px; }
+  .cmp-col:not(.is-ours) { border: 1px solid var(--line-200); border-radius: var(--r-card); }
+  .cmp-col:not(.is-ours) .cmp-art { display: none; }
+  .cmp-head { padding: 16px 18px 10px; }
+  .cmp-col dl { display: block; }
+  .cmp-col dl > div { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; min-height: 0; padding: 10px 18px; }
+  .cmp-col dl > div:last-child { border-bottom: 0; }
+  .cmp-col.is-ours dt { position: static; grid-column: 1 / -1; width: auto; height: auto; overflow: visible; clip: auto; color: var(--ink-400); font-size: var(--fs-xs); }
+  .cmp-col.is-ours dl > div::before { grid-row: 2; align-self: center; }
+  .cmp-col:not(.is-ours) .cmp-head { padding: 12px 12px 8px; }
+  .cmp-col:not(.is-ours) h3 b { font-size: 20px; }
+  .cmp-col:not(.is-ours) dl > div { grid-template-columns: 1fr; align-items: center; min-height: 46px; padding: 8px 12px; }
+  .cmp-col:not(.is-ours) .is-sum { min-height: 64px; }
+  .cmp-col:not(.is-ours) dd { font-size: var(--fs-sm); }
+  .cmp-col:not(.is-ours) .cmp-meter { display: none; }
 }
 .lanes { max-width: 1180px; margin: 0 auto; padding: 0; list-style: none; }
 .lane {
@@ -1388,7 +1429,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
 .lane-who h3 small { color: var(--ink-500); font-size: var(--fs-sm); font-weight: var(--fw-regular); }
 .lane-track { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 72px; margin: 0; padding: 0; list-style: none; }
 .lane-track::before, .lane-track::after { content: ""; position: absolute; left: 10%; right: 10%; top: 50%; height: 2px; margin-top: -1px; border-radius: var(--r-tick); background: var(--line-200); }
-.lane-track::before { right: calc(var(--lane-gap) * -1 + 4px); background: repeating-linear-gradient(90deg, var(--blue-200) 0 4px, transparent 4px 8px); }
+.lane-track::before { right: calc(var(--lane-gap) * -1 + 4px); background: repeating-linear-gradient(90deg, var(--accent-line) 0 4px, transparent 4px 8px); }
 .lane-track::after { background: linear-gradient(90deg, var(--aur-blue), var(--aur-violet)); }
 .lane-track li { position: relative; display: flex; justify-content: center; align-items: flex-start; color: var(--ink-700); font-size: var(--fs-sm); white-space: nowrap; }
 .lane-track li:nth-child(even) { align-items: flex-end; }
@@ -1396,8 +1437,8 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
 .lane-out { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--ink-900); font-size: var(--fs-body); font-weight: var(--fw-semibold); }
 .lane-out small { display: block; color: var(--ink-400); font-size: var(--fs-xs); font-weight: var(--fw-regular); }
 .lane-doc { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px rgba(91, 143, 255, .35), 0 8px 18px -10px rgba(60, 90, 200, .45); }
-.lane-doc svg { width: 20px; height: 20px; fill: none; stroke: var(--blue-700); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.lane-try { padding: 8px 2px; border: 0; background: none; color: var(--blue-700); font: var(--fw-medium) var(--fs-body)/1.4 var(--font-sans); white-space: nowrap; cursor: pointer; }
+.lane-doc svg { width: 20px; height: 20px; fill: none; stroke: url(#r10-ico); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.lane-try { padding: 8px 2px; border: 0; font: var(--fw-medium) var(--fs-body)/1.4 var(--font-sans); white-space: nowrap; cursor: pointer; }
 .lane-try span { display: inline-block; transition: translate var(--dur-2) var(--ease-out); }
 .lane-try:hover span, .lane:hover .lane-try span { translate: 4px 0; }
 .lane-try:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 2px; border-radius: var(--r-xs); }
@@ -1405,7 +1446,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   .lane-track::after { transform-origin: left; transition: transform 900ms var(--ease-in-out); transition-delay: calc(var(--i, 1) * 140ms + 200ms); }
   .lane-track li::before { transition: background var(--dur-2), box-shadow var(--dur-2), border-color var(--dur-2); transition-delay: calc(var(--i, 1) * 140ms + 200ms + var(--n, 0) * 180ms); }
   .js .lane:not(.is-in) .lane-track::after { transform: scaleX(0); }
-  .js .lane:not(.is-in) .lane-track li::before { border: 2px solid var(--blue-200); background: #fff; }
+  .js .lane:not(.is-in) .lane-track li::before { border: 2px solid var(--accent-line); background: #fff; }
   .lane-track li:nth-child(2) { --n: 1; } .lane-track li:nth-child(3) { --n: 2; } .lane-track li:nth-child(4) { --n: 3; } .lane-track li:nth-child(5) { --n: 4; }
 }
 @media (max-width: 899px) {
@@ -1417,6 +1458,45 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   .lane-track li { font-size: var(--fs-xs); }
   .lane-track::before { right: 10%; }
 }
+/* ---------- Round 10 · one accent per chapter; 07 a page of the answer behind the question ---------- */
+:root {
+  --accent-mid: color-mix(in srgb, var(--blue-600) 50%, var(--hs-violet));   /* the middle of the gradient, for lines and borders */
+  --accent-ink: color-mix(in srgb, var(--accent-mid) 78%, var(--ink-900));   /* solid text where a gradient cannot go */
+  --accent-line: color-mix(in srgb, var(--accent-mid) 26%, #fff);
+  --accent-soft: color-mix(in srgb, var(--accent-mid) 8%, #fff);
+}
+/* small accent words take the gradient of the chapter titles */
+:is(.gkx-v-label, .hero-report-finding > span, .flow-agent small, .lane-try, .cmp-col.is-ours h3 span) {
+  color: var(--accent-ink); background: var(--grad-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+@media (forced-colors: active) {
+  :is(.gkx-v-label, .hero-report-finding > span, .flow-agent small, .lane-try, .cmp-col.is-ours h3 span) { background: none; -webkit-text-fill-color: currentColor; }
+}
+#trial .dt-workspace { position: relative; }
+#trial .trial-form { position: relative; z-index: 1; }
+#trial .trial-input-shell { position: relative; background: #fff; border-radius: 20px; box-shadow: 0 1px 2px rgba(40, 50, 140, .05), 0 22px 50px -24px rgba(50, 60, 190, .3); }
+#trial .trial-input-shell::before {
+  content: ""; position: absolute; inset: -2px; padding: 2px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity var(--dur-3); background: var(--grad-brand);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+#trial .trial-input-shell:focus-within { outline-color: transparent; }
+#trial .trial-input-shell:focus-within::before { opacity: 1; }
+@media (forced-colors: active) { #trial .trial-input-shell:focus-within { outline-color: Highlight; } }
+.tp-peek { position: absolute; z-index: 0; left: 30px; top: -60px; width: 96px; rotate: -9deg; filter: drop-shadow(0 14px 22px rgba(60, 80, 200, .22)); transition: translate var(--dur-4) var(--ease-spring), rotate var(--dur-4) var(--ease-spring); }
+.tp-peek svg { display: block; width: 100%; height: auto; }
+.tp-peek .pk-paper { fill: #fff; stroke: var(--accent-line); }
+.tp-peek .pk-bar { fill: url(#r10-fill); }
+.tp-peek .pk-line { fill: var(--ill-fill); }
+.tp-peek .pk-claim { fill: var(--accent-soft); stroke: var(--accent-line); }
+.tp-peek .pk-cite { fill: var(--amber-50); stroke: var(--amber-400); }
+.tp-peek .pk-stamp { transform-box: fill-box; transform-origin: center; rotate: -12deg; }
+.tp-peek .pk-stamp circle { fill: rgba(255, 255, 255, .7); stroke: var(--accent-mid); stroke-width: 2; stroke-dasharray: 4 2; }
+.tp-peek .pk-stamp path { fill: none; stroke: var(--accent-mid); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* writing a question lifts the page a little further out; asking lifts it most */
+#trial:focus-within .tp-peek { translate: 0 -10px; rotate: -12deg; }
+#trial.is-asking .tp-peek { translate: 0 -22px; rotate: -14deg; }
+@media (max-width: 899px) { .tp-peek { display: none; } }
 </style>
 </head>
 <body>
@@ -1438,6 +1518,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
 <symbol id="pi-bell" viewBox="0 0 16 16"><path d="M8 1.4a1 1 0 0 1 1 1v.7a4.5 4.5 0 0 1 3.5 4.4v2.8l1.2 1.7a.6.6 0 0 1-.5.9H2.8a.6.6 0 0 1-.5-.9l1.2-1.7V7.5A4.5 4.5 0 0 1 7 3.1v-.7a1 1 0 0 1 1-1zm-1.7 12.4h3.4a1.7 1.7 0 0 1-3.4 0z"/></symbol>
 <symbol id="pi-chev" viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="pi-caret" viewBox="0 0 12 12"><path d="M2.5 4.5h7L6 8.6z"/></symbol>
+<defs><linearGradient id="r10-ico" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" style="stop-color:var(--blue-600)"/><stop offset="1" style="stop-color:var(--hs-violet)"/></linearGradient><linearGradient id="r10-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--aur-blue)"/><stop offset="1" style="stop-color:var(--aur-violet)"/></linearGradient></defs>
 </svg>
 <a class="skip-link" href="#main">跳到主要内容</a>
 <header class="topbar">
@@ -1472,7 +1553,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   <div class="wrap hero-layout">
     <div class="hero-copy">
       <h1 id="overview-title" class="hero-title"><span class="line l1">AI 战略</span><span class="line l2">咨询平台</span></h1>
-      <p class="hero-lead" data-hero-piece><span>看清市场</span><span>看准机会</span><span>看透对手</span><span>看见风险</span></p>
+      <p class="hero-lead" data-hero-piece><span>选赛道</span><span>找短板</span><span>出报告</span></p>
       <div class="hero-actions" data-hero-piece>
         <a class="btn-glow primary-action" href="https://icapk.github.io/gkx-report-workbench-preview/#"><span>开始探索</span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
       </div>
@@ -1529,7 +1610,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
       <p data-case-field="conclusion">优先对接<wbr>有量产验证的<wbr><span class="nb">核心零部件企业。<span class="cite cite-sup">1</span></span></p>
     </div>
     <div class="hero-report-lines" data-report-row aria-hidden="true"><i></i><i></i><i></i></div>
-    <p class="hero-report-note" data-report-row><sup>1</sup><span data-case-field="note">产业链调研纪要 · §2.1</span></p>
+    <p class="hero-report-note" data-report-row><sup>1</sup><span data-case-field="note">具身智能产业链全景 · §2.1</span></p>
   </div>
   <div class="hero-report-bottom" data-report-row>
     <button class="hero-replay" type="button" aria-label="重播开场动效" title="重播"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-replay"></use></svg></button>
@@ -1545,15 +1626,15 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   <div class="story-bg story-bg--solutions" aria-hidden="true"></div>
   <div class="wrap">
     <header class="section-heading" data-reveal>
-      <div><h2 id="sol-title"><span class="ph">每个决策痛点，</span><span class="ph">都有对应<em>解法</em></span></h2></div>
-      <p class="section-sub">把不确定性，转化为可复核的判断</p>
+      <div><h2 id="sol-title"><span class="ph">风口越热，</span><span class="ph"><em>判断力</em>越贵</span></h2></div>
+      <p class="section-sub">招谁、投不投、研究什么，都要有据可依</p>
     </header>
     <div class="sol-tabs" role="tablist" aria-label="四个决策痛点" data-reveal style="--i:1">
       <i class="sol-thumb" aria-hidden="true"></i>
-      <button type="button" role="tab" id="sol-tab-industry" aria-selected="true" aria-controls="sol-panel" data-sol="industry">看清市场<i class="sol-progress" aria-hidden="true"></i></button>
-      <button type="button" role="tab" id="sol-tab-technology" aria-selected="false" aria-controls="sol-panel" tabindex="-1" data-sol="technology">看准机会<i class="sol-progress" aria-hidden="true"></i></button>
-      <button type="button" role="tab" id="sol-tab-enterprise" aria-selected="false" aria-controls="sol-panel" tabindex="-1" data-sol="enterprise">看透对手<i class="sol-progress" aria-hidden="true"></i></button>
-      <button type="button" role="tab" id="sol-tab-risk" aria-selected="false" aria-controls="sol-panel" tabindex="-1" data-sol="risk">看见风险<i class="sol-progress" aria-hidden="true"></i></button>
+      <button type="button" role="tab" id="sol-tab-industry" aria-selected="true" aria-controls="sol-panel" data-sol="industry">看清链条<i class="sol-progress" aria-hidden="true"></i></button>
+      <button type="button" role="tab" id="sol-tab-technology" aria-selected="false" aria-controls="sol-panel" tabindex="-1" data-sol="technology">看准路线<i class="sol-progress" aria-hidden="true"></i></button>
+      <button type="button" role="tab" id="sol-tab-enterprise" aria-selected="false" aria-controls="sol-panel" tabindex="-1" data-sol="enterprise">找对企业<i class="sol-progress" aria-hidden="true"></i></button>
+      <button type="button" role="tab" id="sol-tab-risk" aria-selected="false" aria-controls="sol-panel" tabindex="-1" data-sol="risk">盯住变化<i class="sol-progress" aria-hidden="true"></i></button>
     </div>
     <div class="sol-stage" id="sol-panel" role="tabpanel" aria-labelledby="sol-tab-industry" tabindex="0" data-reveal style="--i:2">
       <figure class="sol-window">
@@ -1561,9 +1642,9 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
         <div class="sol-screen gkx-cap-visual" id="sol-screen"></div>
       </figure>
       <div class="sol-copy" aria-live="polite">
-        <p class="sol-was"><s id="sol-was">看不清</s></p>
-        <h3 id="sol-head">一张图，看清产业链</h3>
-        <p class="sol-line" id="sol-line">上下游分工与本地缺口，一目了然</p>
+        <p class="sol-was"><s id="sol-was">缺哪一环说不清</s></p>
+        <h3 id="sol-head">一张图，看清缺哪一环</h3>
+        <p class="sol-line" id="sol-line">分钟级生成全景，按环节圈定企业</p>
       </div>
     </div>
   </div>
@@ -1573,18 +1654,32 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   <div class="story-bg story-bg--caps" aria-hidden="true"></div>
   <div class="wrap">
     <header class="section-heading" data-reveal>
-      <div><h2 id="caps-title"><span class="ph">专业研判 <em>Agent</em>，</span><span class="ph">覆盖科创全链路</span></h2></div>
-      <p class="section-sub">不只是一个聊天框</p>
+      <div><h2 id="caps-title"><span class="ph">三大系统，</span><span class="ph">对应<em>宏中微</em>战略咨询</span></h2></div>
+      <p class="section-sub">自然语言统一入口，调动 57 项专业能力</p>
     </header>
     <div class="flow" id="agents" data-reveal style="--i:1">
       <svg class="flow-wires" aria-hidden="true" focusable="false"></svg>
-      <p class="flow-end flow-in"><span class="flow-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 14.2v.1"/></svg></span><b>一个问题</b></p>
+      <p class="flow-end flow-in"><span class="flow-glyph" aria-hidden="true"><svg viewBox="0 0 150 118" focusable="false">
+        <path class="fn-bubble" d="M20 4h110a16 16 0 0 1 16 16v54a16 16 0 0 1-16 16H54l-22 22V90H20A16 16 0 0 1 4 74V20A16 16 0 0 1 20 4z"/>
+        <circle class="fn-q" cx="44" cy="47" r="18"/><path class="fn-qmark" d="M38.6 42a5.4 5.4 0 1 1 7.4 5c-1.2.6-2 1.5-2 2.8v.8M44 56.2v.2"/>
+        <rect class="fn-line" x="72" y="37" width="56" height="6" rx="3"/><rect class="fn-line" x="72" y="51" width="38" height="6" rx="3"/>
+      </svg></span><b>一个问题</b></p>
       <ol class="flow-agents">
-        <li class="flow-agent"><span class="flow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></svg></span><div><h3>科技态势监测 Agent</h3><p>跟踪技术进展与产业信号</p><small>科技态势 · 技术战略 · 人才发展</small></div></li>
-        <li class="flow-agent"><span class="flow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6.1 7.8l4.8 8.4M17.9 7.8l-4.8 8.4"/></svg></span><div><h3>产业专题研判 Agent</h3><p>圈定产业环节，筛出招引对象</p><small>产业生态 · 企业服务 · 政策服务</small></div></li>
-        <li class="flow-agent"><span class="flow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><div><h3>战略报告生成 Agent</h3><p>结论、建议与引用，一键成文</p><small>科研布局 · 报告输出</small></div></li>
+        <li class="flow-agent"><span class="flow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6.1 7.8l4.8 8.4M17.9 7.8l-4.8 8.4"/></svg></span><div><h3>科技专题服务</h3><p>看方向：产业强在哪、卡在哪、该招谁</p><small>技术战略 · 产业生态 · 企业服务</small></div></li>
+        <li class="flow-agent"><span class="flow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></svg></span><div><h3>科技信息展示</h3><p>看资源：态势看得全、比得清、判得准</p><small>科技态势 · 政策服务 · 人才发展</small></div></li>
+        <li class="flow-agent"><span class="flow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><div><h3>新型高端智库</h3><p>看主体：报告找得全、写得细、信得过</p><small>科研布局 · 报告输出</small></div></li>
       </ol>
-      <p class="flow-end flow-out"><span class="flow-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="m9 14 2 2 4-4"/></svg></span><b>一份报告</b></p>
+      <p class="flow-end flow-out"><span class="flow-glyph" aria-hidden="true"><svg viewBox="0 0 140 170" focusable="false">
+        <rect class="fn-sheet" x="22" y="14" width="104" height="142" rx="12" transform="rotate(7 74 85)"/>
+        <rect class="fn-sheet" x="14" y="12" width="104" height="142" rx="12" transform="rotate(-4 66 83)"/>
+        <rect class="fn-paper" x="16" y="10" width="108" height="148" rx="12"/>
+        <rect class="fn-bar" x="30" y="26" width="48" height="7" rx="3.5"/>
+        <rect class="fn-line" x="30" y="44" width="80" height="5" rx="2.5"/>
+        <rect class="fn-claim" x="26" y="58" width="88" height="24" rx="7"/><rect class="fn-bar" x="34" y="67.5" width="48" height="5" rx="2.5"/>
+        <circle class="fn-cite" cx="96" cy="70" r="5"/><circle class="fn-cite" cx="107.5" cy="70" r="5"/>
+        <rect class="fn-line" x="30" y="94" width="78" height="5" rx="2.5"/><rect class="fn-line" x="30" y="106" width="58" height="5" rx="2.5"/>
+        <g class="fn-stamp"><circle cx="98" cy="134" r="14"/><path d="m92 134 4 4 8-8"/></g>
+      </svg></span><b>一份报告</b></p>
     </div>
   </div>
 </section>
@@ -1595,21 +1690,21 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
     <div class="ev-copy">
       <header class="section-heading ev-heading" data-reveal>
         <div><h2 id="ev-title"><span class="ph">研判背后，</span><span class="ph">是 <em>20+ 类</em>权威数据源</span></h2></div>
-        <p class="section-sub">不靠搜索与爬取，每项研判有据可查</p>
+        <p class="section-sub">数据有来源，指标有血缘，结论有引用</p>
       </header>
       <ol class="ev-legend" aria-label="数据源分层" data-reveal style="--i:1">
         <li><button type="button" data-ring="1" aria-pressed="true"><b>6</b><span>官方权威</span><svg class="ev-key" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="11"/></svg></button></li>
-        <li><button type="button" data-ring="2" aria-pressed="false"><b>10</b><span>专业数据库</span><svg class="ev-key" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="11"/></svg></button></li>
-        <li><button type="button" data-ring="3" aria-pressed="false"><b>6</b><span>一手调研</span><svg class="ev-key" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="11"/></svg></button></li>
+        <li><button type="button" data-ring="2" aria-pressed="false"><b>10</b><span>科研与产业数据</span><svg class="ev-key" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="11"/></svg></button></li>
+        <li><button type="button" data-ring="3" aria-pressed="false"><b>6</b><span>知识沉淀</span><svg class="ev-key" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="11"/></svg></button></li>
       </ol>
     </div>
     <div class="ev-orbit" data-reveal style="--i:2">
       <i class="ev-ring" data-ring="1" aria-hidden="true"></i><i class="ev-ring" data-ring="2" aria-hidden="true"></i><i class="ev-ring" data-ring="3" aria-hidden="true"></i>
       <p class="ev-core" data-ev-ref="1" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="m9 14 2 2 4-4"/></svg><b>研判结论</b><small>逐条可溯源</small></p>
       <ul class="ev-sources" aria-label="数据源">
-        <li data-ring="1" style="--a:-60deg">政策法规</li><li data-ring="1" style="--a:0deg">统计年鉴</li><li data-ring="1" style="--a:60deg">标准规范</li><li data-ring="1" style="--a:120deg">科技项目</li><li data-ring="1" style="--a:180deg">招投标</li><li data-ring="1" style="--a:240deg">园区载体</li>
-        <li data-ring="2" style="--a:-90deg">论文</li><li data-ring="2" style="--a:-54deg">期刊</li><li data-ring="2" style="--a:-18deg">顶会</li><li data-ring="2" style="--a:18deg">专利</li><li data-ring="2" style="--a:54deg">企业工商</li><li data-ring="2" style="--a:90deg">投融资</li><li data-ring="2" style="--a:126deg">基金</li><li data-ring="2" style="--a:162deg">人才</li><li data-ring="2" style="--a:198deg">产品</li><li data-ring="2" style="--a:234deg">产业链</li>
-        <li data-ring="3" style="--a:-30deg">调研纪要</li><li data-ring="3" style="--a:30deg">客户访谈</li><li data-ring="3" style="--a:90deg">专家意见</li><li data-ring="3" style="--a:150deg">行业研报</li><li data-ring="3" style="--a:210deg">评测数据</li><li data-ring="3" style="--a:270deg">历史研判</li>
+        <li data-ring="1" style="--a:-60deg">政策法规</li><li data-ring="1" style="--a:0deg">创新基金</li><li data-ring="1" style="--a:60deg">标准规范</li><li data-ring="1" style="--a:120deg">科技项目</li><li data-ring="1" style="--a:180deg">招投标</li><li data-ring="1" style="--a:240deg">产业园区</li>
+        <li data-ring="2" style="--a:-90deg">论文</li><li data-ring="2" style="--a:-54deg">期刊</li><li data-ring="2" style="--a:-18deg">顶会</li><li data-ring="2" style="--a:18deg">专利</li><li data-ring="2" style="--a:54deg">企业工商</li><li data-ring="2" style="--a:90deg">投融资</li><li data-ring="2" style="--a:126deg">科技资讯</li><li data-ring="2" style="--a:162deg">人才</li><li data-ring="2" style="--a:198deg">产品</li><li data-ring="2" style="--a:234deg">产业链</li>
+        <li data-ring="3" style="--a:-30deg">知识图谱</li><li data-ring="3" style="--a:30deg">用户附件</li><li data-ring="3" style="--a:90deg">专家智库</li><li data-ring="3" style="--a:150deg">行业研报</li><li data-ring="3" style="--a:210deg">个人知识库</li><li data-ring="3" style="--a:270deg">历史研判</li>
       </ul>
     </div>
   </div>
@@ -1619,49 +1714,77 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   <div class="story-bg story-bg--compare" aria-hidden="true"></div>
   <div class="wrap">
     <header class="section-heading" data-reveal>
-      <div><h2 id="cmp-title"><span class="ph">不是通用 AI，</span><span class="ph">而是你的<em>科创战略谋士</em></span></h2></div>
-      <p class="section-sub">通用 AI 给回答，信息平台给资料，谋士给判断</p>
+      <div><h2 id="cmp-title"><span class="ph">不是把旧研究做快，</span><span class="ph">是换了<em>研究范式</em></span></h2></div>
+      <p class="section-sub">从内容生成走向决策支持，从一次交付走向持续服务</p>
     </header>
-    <div class="vs">
-      <article class="vs-col" data-reveal style="--i:2">
-        <div class="vs-art" aria-hidden="true"><svg viewBox="0 0 240 120" focusable="false">
-          <rect class="vs-ask" x="112" y="12" width="104" height="24" rx="12"/>
-          <circle class="vs-avatar" cx="34" cy="60" r="10"/>
-          <rect class="vs-bubble" x="52" y="46" width="164" height="62" rx="14"/>
-          <rect class="vs-line" x="66" y="60" width="118" height="5" rx="2.5"/><rect class="vs-line" x="66" y="72" width="132" height="5" rx="2.5"/><rect class="vs-line" x="66" y="84" width="84" height="5" rx="2.5"/>
-          <g class="vs-unknown"><circle cx="200" cy="92" r="8"/><path d="M197.6 90a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .7-1 1.3v.3M200 96.6v.1"/></g>
-        </svg></div>
-        <h3><span>通用 AI</span><b>给回答</b></h3>
-        <ul class="vs-meters"><li><span>权威数据</span><i class="vs-meter" role="img" aria-label="弱" data-lv="1"><i></i><i></i><i></i></i></li><li><span>研判分析</span><i class="vs-meter" role="img" aria-label="中" data-lv="2"><i></i><i></i><i></i></i></li><li><span>结论溯源</span><i class="vs-meter" role="img" aria-label="无" data-lv="0"><i></i><i></i><i></i></i></li></ul>
-        <p class="vs-note">答得快，依据难核实</p>
+    <div class="cmp" data-reveal style="--i:1">
+      <ul class="cmp-dims" aria-hidden="true">
+        <li class="cmp-corner"></li>
+        <li><svg class="cmp-ico" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>研究对象</li>
+        <li><svg class="cmp-ico" viewBox="0 0 24 24" focusable="false"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></svg>研究信号</li>
+        <li><svg class="cmp-ico" viewBox="0 0 24 24" focusable="false"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>研究方式</li>
+        <li><svg class="cmp-ico" viewBox="0 0 24 24" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="m9 14 2 2 4-4"/></svg>研究产出</li>
+        <li class="is-sum"><svg class="cmp-ico" viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg>谁能做</li>
+      </ul>
+      <article class="cmp-col">
+        <header class="cmp-head">
+          <div class="cmp-art" aria-hidden="true"><svg viewBox="0 0 240 112" focusable="false">
+            <rect class="ca-ask" x="112" y="8" width="104" height="24" rx="12"/>
+            <circle class="ca-avatar" cx="34" cy="58" r="10"/>
+            <rect class="ca-bubble" x="52" y="42" width="164" height="62" rx="14"/>
+            <rect class="ca-line" x="66" y="56" width="118" height="5" rx="2.5"/><rect class="ca-line" x="66" y="68" width="132" height="5" rx="2.5"/><rect class="ca-line" x="66" y="80" width="84" height="5" rx="2.5"/>
+            <g class="ca-unknown"><circle cx="200" cy="88" r="8"/><path d="M197.6 86a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .7-1 1.3v.3M200 92.6v.1"/></g>
+          </svg></div>
+          <h3><span>通用 AI</span><b>写得快</b></h3>
+        </header>
+        <dl>
+          <div><dt>研究对象</dt><dd><span>信息更多，选择仍难</span><i class="cmp-meter" role="img" aria-label="中" data-lv="2"><i></i><i></i><i></i></i></dd></div>
+          <div><dt>研究信号</dt><dd><span>过时数据仍会混入</span><i class="cmp-meter" role="img" aria-label="弱" data-lv="1"><i></i><i></i><i></i></i></dd></div>
+          <div><dt>研究方式</dt><dd><span>出初稿，变化靠人工改</span><i class="cmp-meter" role="img" aria-label="弱" data-lv="1"><i></i><i></i><i></i></i></dd></div>
+          <div><dt>研究产出</dt><dd><span>引用与因果难核验</span><i class="cmp-meter" role="img" aria-label="无" data-lv="0"><i></i><i></i><i></i></i></dd></div>
+          <div class="is-sum"><dt>谁能做</dt><dd><span>通用建议，难贴合自身</span></dd></div>
+        </dl>
       </article>
-      <article class="vs-col is-ours" data-reveal style="--i:1">
-        <div class="vs-art" aria-hidden="true"><svg viewBox="0 0 280 150" focusable="false">
-          <defs><linearGradient id="r9-vs-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b7bff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
-          <rect class="vs-sheet" x="20" y="8" width="240" height="134" rx="12"/>
-          <rect x="38" y="22" width="70" height="7" rx="3.5" fill="url(#r9-vs-grad)"/><rect class="vs-pill" x="198" y="19" width="46" height="13" rx="6.5"/><circle class="vs-pill-dot" cx="207" cy="25.5" r="2.5"/>
-          <rect class="vs-claim" x="32" y="42" width="216" height="32" rx="8"/>
-          <rect class="vs-claim-bar" x="44" y="55" width="124" height="6" rx="3" fill="url(#r9-vs-grad)"/>
-          <g class="vs-cite"><circle cx="206" cy="58" r="7"/><circle cx="224" cy="58" r="7"/><path d="M204.8 55.6 206.4 54.6v6.8"/><path d="M221.6 56.2a2.3 2.3 0 1 1 3.6 1.9l-3.6 3.3h4.6"/></g>
-          <rect class="vs-label" x="38" y="88" width="38" height="5" rx="2.5"/>
-          <rect class="vs-line" x="38" y="100" width="150" height="5" rx="2.5"/><rect class="vs-line" x="38" y="112" width="116" height="5" rx="2.5"/>
-          <path class="vs-rule" d="M38 125h36"/><rect class="vs-src" x="38" y="129" width="88" height="4" rx="2"/>
-          <g class="vs-stamp"><circle cx="220" cy="112" r="16"/><path d="m213 112 5 5 9-9"/></g>
-        </svg></div>
-        <h3><span>AI 战略咨询平台</span><b>给判断</b></h3>
-        <ul class="vs-meters"><li><span>权威数据</span><i class="vs-meter" role="img" aria-label="强" data-lv="3"><i></i><i></i><i></i></i></li><li><span>研判分析</span><i class="vs-meter" role="img" aria-label="强" data-lv="3"><i></i><i></i><i></i></i></li><li><span>结论溯源</span><i class="vs-meter" role="img" aria-label="强" data-lv="3"><i></i><i></i><i></i></i></li></ul>
-        <p class="vs-note">有数据、有分析、有出处</p>
+      <article class="cmp-col">
+        <header class="cmp-head">
+          <div class="cmp-art" aria-hidden="true"><svg viewBox="0 0 240 112" focusable="false">
+            <g class="ca-rows"><rect x="24" y="6" width="186" height="20" rx="6"/><rect x="24" y="32" width="186" height="20" rx="6"/><rect x="24" y="58" width="186" height="20" rx="6"/><rect x="24" y="84" width="186" height="20" rx="6"/></g>
+            <g class="ca-sq"><rect x="32" y="11.5" width="9" height="9" rx="2"/><rect x="32" y="37.5" width="9" height="9" rx="2"/><rect x="32" y="63.5" width="9" height="9" rx="2"/><rect x="32" y="89.5" width="9" height="9" rx="2"/></g>
+            <rect class="ca-line" x="50" y="13.5" width="100" height="5" rx="2.5"/><rect class="ca-line" x="50" y="39.5" width="120" height="5" rx="2.5"/><rect class="ca-line" x="50" y="65.5" width="86" height="5" rx="2.5"/><rect class="ca-line" x="50" y="91.5" width="108" height="5" rx="2.5"/>
+            <rect class="ca-scroll" x="218" y="6" width="4" height="98" rx="2"/><rect class="ca-thumb" x="218" y="6" width="4" height="30" rx="2"/>
+          </svg></div>
+          <h3><span>传统咨询</span><b>卖工时</b></h3>
+        </header>
+        <dl>
+          <div><dt>研究对象</dt><dd><span>抽样，只看头部企业</span><i class="cmp-meter" role="img" aria-label="弱" data-lv="1"><i></i><i></i><i></i></i></dd></div>
+          <div><dt>研究信号</dt><dd><span>文献研报，滞后 18 个月</span><i class="cmp-meter" role="img" aria-label="弱" data-lv="1"><i></i><i></i><i></i></i></dd></div>
+          <div><dt>研究方式</dt><dd><span>项目制快照，半年就旧</span><i class="cmp-meter" role="img" aria-label="弱" data-lv="1"><i></i><i></i><i></i></i></dd></div>
+          <div><dt>研究产出</dt><dd><span>黑盒结论，靠资历背书</span><i class="cmp-meter" role="img" aria-label="弱" data-lv="1"><i></i><i></i><i></i></i></dd></div>
+          <div class="is-sum"><dt>谁能做</dt><dd><span>资深专家独占</span></dd></div>
+        </dl>
       </article>
-      <article class="vs-col" data-reveal style="--i:3">
-        <div class="vs-art" aria-hidden="true"><svg viewBox="0 0 240 120" focusable="false">
-          <g class="vs-rows"><rect x="24" y="10" width="186" height="20" rx="6"/><rect x="24" y="36" width="186" height="20" rx="6"/><rect x="24" y="62" width="186" height="20" rx="6"/><rect x="24" y="88" width="186" height="20" rx="6"/></g>
-          <g class="vs-sq"><rect x="32" y="15.5" width="9" height="9" rx="2"/><rect x="32" y="41.5" width="9" height="9" rx="2"/><rect x="32" y="67.5" width="9" height="9" rx="2"/><rect x="32" y="93.5" width="9" height="9" rx="2"/></g>
-          <rect class="vs-line" x="50" y="17.5" width="100" height="5" rx="2.5"/><rect class="vs-line" x="50" y="43.5" width="120" height="5" rx="2.5"/><rect class="vs-line" x="50" y="69.5" width="86" height="5" rx="2.5"/><rect class="vs-line" x="50" y="95.5" width="108" height="5" rx="2.5"/>
-          <rect class="vs-scroll" x="218" y="10" width="4" height="98" rx="2"/><rect class="vs-thumb" x="218" y="10" width="4" height="30" rx="2"/>
-        </svg></div>
-        <h3><span>信息平台</span><b>给资料</b></h3>
-        <ul class="vs-meters"><li><span>权威数据</span><i class="vs-meter" role="img" aria-label="强" data-lv="3"><i></i><i></i><i></i></i></li><li><span>研判分析</span><i class="vs-meter" role="img" aria-label="弱" data-lv="1"><i></i><i></i><i></i></i></li><li><span>结论溯源</span><i class="vs-meter" role="img" aria-label="中" data-lv="2"><i></i><i></i><i></i></i></li></ul>
-        <p class="vs-note">资料全，判断靠自己</p>
+      <article class="cmp-col is-ours">
+        <header class="cmp-head">
+          <div class="cmp-art" aria-hidden="true"><svg viewBox="0 0 280 132" focusable="false">
+            <rect class="ca-sheet" x="20" y="4" width="240" height="124" rx="12"/>
+            <rect class="ca-bar" x="38" y="18" width="70" height="7" rx="3.5"/><rect class="ca-pill" x="198" y="15" width="46" height="13" rx="6.5"/><circle class="ca-pill-dot" cx="207" cy="21.5" r="2.5"/>
+            <rect class="ca-claim" x="32" y="36" width="216" height="32" rx="8"/>
+            <rect class="ca-bar ca-claim-bar" x="44" y="49" width="124" height="6" rx="3"/>
+            <g class="ca-cite"><circle cx="206" cy="52" r="7"/><circle cx="224" cy="52" r="7"/><path d="M204.8 49.6 206.4 48.6v6.8"/><path d="M221.6 50.2a2.3 2.3 0 1 1 3.6 1.9l-3.6 3.3h4.6"/></g>
+            <rect class="ca-label" x="38" y="80" width="38" height="5" rx="2.5"/>
+            <rect class="ca-line" x="38" y="92" width="150" height="5" rx="2.5"/><rect class="ca-line" x="38" y="104" width="116" height="5" rx="2.5"/>
+            <path class="ca-rule" d="M38 116h36"/><rect class="ca-src" x="38" y="119" width="88" height="4" rx="2"/>
+            <g class="ca-stamp"><circle cx="220" cy="102" r="16"/><path d="m213 102 5 5 9-9"/></g>
+          </svg></div>
+          <h3><span>AI 战略咨询平台</span><b>给判断</b></h3>
+        </header>
+        <dl>
+          <div><dt>研究对象</dt><dd><span>全量：全产业链图谱</span><i class="cmp-meter" role="img" aria-label="强" data-lv="3"><i></i><i></i><i></i></i></dd></div>
+          <div><dt>研究信号</dt><dd><span>实时：基金、招投标、融资 T+1</span><i class="cmp-meter" role="img" aria-label="强" data-lv="3"><i></i><i></i><i></i></i></dd></div>
+          <div><dt>研究方式</dt><dd><span>持续监测，越用越厚</span><i class="cmp-meter" role="img" aria-label="强" data-lv="3"><i></i><i></i><i></i></i></dd></div>
+          <div><dt>研究产出</dt><dd><span>证据包：可溯源、可复算</span><i class="cmp-meter" role="img" aria-label="强" data-lv="3"><i></i><i></i><i></i></i></dd></div>
+          <div class="is-sum"><dt>谁能做</dt><dd><span>平台拉平经验差距，人人可用</span></dd></div>
+        </dl>
       </article>
     </div>
   </div>
@@ -1671,8 +1794,8 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   <div class="story-bg story-bg--scenes" aria-hidden="true"></div>
   <div class="wrap">
     <header class="section-heading" data-reveal>
-      <div><h2 id="scn-title">找到你的<em>真实研判场景</em></h2></div>
-      <p class="section-sub">选一个角色，走一遍完整研判</p>
+      <div><h2 id="scn-title">三类用户，<em>三条</em>研判主线</h2></div>
+      <p class="section-sub">来自 35 家实地调研，每一步都有出处</p>
     </header>
     <ol class="lanes">
       <li class="lane" data-role="government" data-reveal style="--i:1">
@@ -1682,15 +1805,15 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
         <button type="button" class="lane-try" data-role-try="government">试一试<span aria-hidden="true"> →</span></button>
       </li>
       <li class="lane" data-role="institute" data-reveal style="--i:2">
-        <div class="lane-who"><span class="lane-icon" aria-hidden="true"><svg focusable="false"><use href="#role-flask"></use></svg></span><h3>科研院所<small>方向布局</small></h3></div>
-        <ol class="lane-track" aria-label="研判流程"><li>识别方向</li><li>比较路线</li><li>盘点资源</li><li>拟定布局</li><li>跟踪进展</li></ol>
+        <div class="lane-who"><span class="lane-icon" aria-hidden="true"><svg focusable="false"><use href="#role-flask"></use></svg></span><h3>科研院所<small>研究选题</small></h3></div>
+        <ol class="lane-track" aria-label="研判流程"><li>研判热度</li><li>判断需求</li><li>找对接方</li><li>论证立项</li><li>持续跟踪</li></ol>
         <p class="lane-out"><span class="lane-doc" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span><small>产出</small>课题立项论证</span></p>
         <button type="button" class="lane-try" data-role-try="institute">试一试<span aria-hidden="true"> →</span></button>
       </li>
       <li class="lane" data-role="enterprise" data-reveal style="--i:3">
         <div class="lane-who"><span class="lane-icon" aria-hidden="true"><svg focusable="false"><use href="#role-chip"></use></svg></span><h3>科技企业<small>五年投入</small></h3></div>
-        <ol class="lane-track" aria-label="研判流程"><li>明确目标</li><li>判断路线</li><li>识别缺口</li><li>安排投入</li><li>复核调整</li></ol>
-        <p class="lane-out"><span class="lane-doc" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span><small>产出</small>投入评审材料</span></p>
+        <ol class="lane-track" aria-label="研判流程"><li>定义问题</li><li>收集信号</li><li>分析判断</li><li>投入评审</li><li>季度校验</li></ol>
+        <p class="lane-out"><span class="lane-doc" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span><small>产出</small>投入决策证据包</span></p>
         <button type="button" class="lane-try" data-role-try="enterprise">试一试<span aria-hidden="true"> →</span></button>
       </li>
     </ol>
@@ -1702,9 +1825,10 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   <div class="wrap dawn-trial">
     <header class="section-heading dawn-trial-heading" data-reveal>
       <div>
-        <h2 id="trial-title"><span class="ph">带一个<em>真实问题</em>，</span><span class="ph">看它如何回答</span></h2></div>
+        <h2 id="trial-title"><span class="ph">一句话提需求，</span><span class="ph"><em>分钟级</em>立题</span></h2></div>
     </header>
     <div class="dt-workspace" data-reveal style="--i:1">
+      <div class="tp-peek" aria-hidden="true"><svg viewBox="0 0 120 150" focusable="false"><rect class="pk-paper" x="1" y="1" width="118" height="148" rx="10"/><rect class="pk-bar" x="14" y="16" width="44" height="7" rx="3.5"/><rect class="pk-line" x="14" y="32" width="86" height="5" rx="2.5"/><rect class="pk-claim" x="10" y="46" width="100" height="26" rx="7"/><rect class="pk-bar" x="18" y="56" width="52" height="6" rx="3"/><circle class="pk-cite" cx="88" cy="59" r="5"/><circle class="pk-cite" cx="100" cy="59" r="5"/><rect class="pk-line" x="14" y="84" width="88" height="5" rx="2.5"/><rect class="pk-line" x="14" y="96" width="64" height="5" rx="2.5"/><g class="pk-stamp"><circle cx="92" cy="122" r="14"/><path d="m86 122 4 4 8-8"/></g></svg></div>
       <form class="trial-form" id="trial-form">
         <label class="sr-only" for="trial-question">输入科创战略问题</label>
         <div class="trial-input-shell">
@@ -1717,8 +1841,8 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
       </form>
       <div class="dt-suggestions" role="group" aria-label="常见问题">
         <button type="button" data-sample-role="government"><span>具身智能产业，该优先招引哪类企业？</span></button>
-        <button type="button" data-sample-role="institute"><span>科研院所该优先布局具身智能哪些方向？</span></button>
-        <button type="button" data-sample-role="enterprise"><span>科技企业该如何分阶段投入具身智能？</span></button>
+        <button type="button" data-sample-role="institute"><span>具身智能哪些研究方向，能走向产业化？</span></button>
+        <button type="button" data-sample-role="enterprise"><span>具身智能，未来五年要不要加大投入？</span></button>
       </div>
       <article class="trial-result" id="trial-result" aria-label="研判结果" hidden>
         <div class="dt-response">
@@ -1731,7 +1855,7 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
           
         </div>
         <ol class="dt-steps" aria-live="polite" hidden>
-          <li>检索相关资料</li><li>交叉核验证据</li><li>生成研判结论</li>
+          <li>确认研究任务</li><li>组织证据与方法</li><li>反向审查结论</li>
         </ol>
       </article>
     </div>
@@ -2755,6 +2879,19 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   };
   buttons.forEach((b) => ['click', 'focus', 'pointerenter'].forEach((t) => b.addEventListener(t, () => choose(b))));
 })();
+// 07 现在就试: asking lifts the page of the answer out from behind the question box
+(() => {
+  const section = document.getElementById('trial');
+  const form = section && section.querySelector('#trial-form');
+  if (!form) return;
+  let timer;
+  form.addEventListener('submit', () => {
+    section.classList.add('is-asking');
+    clearTimeout(timer);
+    timer = setTimeout(() => section.classList.remove('is-asking'), 2400);
+  });
+})();
+
 // 研判案例与全页联动
 (() => {
   const CASES = {
@@ -2763,21 +2900,21 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
       question: '具身智能产业，|该优先招引|哪类企业？',
       conclusion: '优先对接|有量产验证的|核心零部件企业。',
       words: [/招/, /招引/, /招商/, /落地/, /园区/, /产业链/, /引进/, /企业名单/],
-      evidence: { fact: { title: '产业链调研纪要', meta: '第 2 页 · §2.1 调研范围' } },
+      evidence: { fact: { title: '具身智能产业链全景', meta: '第 2 页 · §2.1 核心零部件' } },
     },
     institute: {
       role: 'institute',
-      question: '科研院所|该优先布局|具身智能|哪些方向？',
+      question: '具身智能|哪些研究方向，|能走向|产业化？',
       conclusion: '优先布局|灵巧操作的|感知与闭环控制。',
       words: [/科研/, /研究/, /院所/, /课题/, /学科/, /实验室/, /论文/, /方向/, /布局/],
-      evidence: { fact: { title: '灵巧操作技术路线对照', meta: '第 1 页 · §1.2 路线比较' } },
+      evidence: { fact: { title: '具身智能技术趋势分析', meta: '第 1 页 · §1.2 方向热度' } },
     },
     enterprise: {
       role: 'enterprise',
-      question: '科技企业|该如何|分阶段投入|具身智能？',
+      question: '具身智能，|未来五年|要不要|加大投入？',
       conclusion: '先在|工业场景|验证，|再分阶段|扩大投入。',
       words: [/投入/, /五年/, /产品/, /路线/, /商业化/, /客户/, /预算/, /量产/, /分阶段/],
-      evidence: { fact: { title: '重点客户需求访谈', meta: '第 3 页 · §3 场景约束' } },
+      evidence: { fact: { title: '具身智能技术链分析', meta: '第 3 页 · §3 场景成熟度' } },
     },
   };
   const ORDER = ['government', 'institute', 'enterprise'];
@@ -2960,8 +3097,8 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
       </div>`
     },
     risk: {
-      title: '风险信号预警',
-      visual: `<div class="cv-risk" aria-label="风险信号预警：政策、技术和企业三类信号，按影响程度提示">
+      title: '动态监测预警',
+      visual: `<div class="cv-risk" aria-label="动态监测预警：政策、融资和企业三类信号，按影响程度提示">
         <div class="cv-risk-chart" aria-hidden="true">
           <svg viewBox="0 0 600 104" preserveAspectRatio="none" focusable="false">
             <defs>
@@ -2976,19 +3113,19 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
           <span class="cv-risk-flag">预警</span>
         </div>
         <ul class="cv-risk-list">
-          <li class="is-high"><span>政策</span><strong>补贴申报条件调整</strong><em>高</em></li>
-          <li class="is-mid"><span>技术</span><strong>关键部件路线切换</strong><em>中</em></li>
-          <li><span>企业</span><strong>候选企业团队变动</strong><em>低</em></li>
+          <li class="is-high"><span>政策</span><strong>北京印发具身智能行动方案</strong><em>高</em></li>
+          <li class="is-mid"><span>融资</span><strong>候选企业完成新一轮融资</strong><em>中</em></li>
+          <li><span>企业</span><strong>候选企业宣布扩产</strong><em>低</em></li>
         </ul>
       </div>`
     }
   };
 
   const SOLUTIONS = {
-    industry:   { pain: '看不清',   head: '一张图，看清产业链',     line: '上下游分工与本地缺口，一目了然' },
-    technology: { pain: '看不准',   head: '一条路线，看准投入方向', line: '比较技术成熟度，排出优先方向' },
-    enterprise: { pain: '看不透',   head: '一份清单，看透候选企业', line: '产品、融资与人才，逐家核实' },
-    risk:       { pain: '来不及防', head: '一组信号，提前看见风险', line: '跟踪政策与技术变化，及时预警' },
+    industry:   { pain: '缺哪一环说不清', head: '一张图，看清缺哪一环',     line: '分钟级生成全景，按环节圈定企业' },
+    technology: { pain: '路线一年数变',   head: '一张路线图，看准方向',     line: '比较路线成熟度，先验证再加码' },
+    enterprise: { pain: '谁是真做的',     head: '一份清单，找对招引对象',   line: '全量筛选，早期企业也看得见' },
+    risk:       { pain: '报告半年就旧',   head: '持续监测，变化推送到岗',   line: '政策与融资信号，持续更新' },
   };
   const ORDER = Object.keys(SOLUTIONS);
   const section = document.getElementById('solutions');
@@ -3042,9 +3179,12 @@ b, strong, h1, h2, h3, h4, h5, h6, th {font-weight:var(--fw-semibold);}
   });
   // pointing at or focusing the screen holds the autoplay; choosing a tab ends it
   const stage = section.querySelector('.sol-stage');
-  for (const [type, on] of [['pointerenter', true], ['pointerleave', false], ['focusin', true], ['focusout', false]]) {
-    stage.addEventListener(type, () => { held = on; schedule(); });
-  }
+  let hovered = false, focused = false;
+  const hold = () => { held = hovered || focused; schedule(); };
+  stage.addEventListener('pointerenter', () => { hovered = true; hold(); });
+  stage.addEventListener('pointerleave', () => { hovered = false; hold(); });
+  stage.addEventListener('focusin', () => { focused = true; hold(); });
+  stage.addEventListener('focusout', (e) => { focused = stage.contains(e.relatedTarget); hold(); });
   new IntersectionObserver(([e]) => { if (inView !== e.isIntersecting) { inView = e.isIntersecting; schedule(); } }, { threshold: 0.35 }).observe(stage);
   document.addEventListener('visibilitychange', schedule);
   new ResizeObserver(place).observe(section.querySelector('.sol-tabs'));
